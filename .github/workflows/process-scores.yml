@@ -1,0 +1,59 @@
+# Turns sheet music uploaded in /admin (scores-inbox/) into flip-book pages.
+# Runs when an upload is saved; converts PDFs / ZIPs of images with tools/process-score-inbox.mjs,
+# commits the new pages and data/scores.json, removes the raw uploads, and republishes the site.
+# Re-run by hand: GitHub → Actions → "Process sheet-music uploads" → Run workflow.
+name: Process sheet-music uploads
+
+on:
+  push:
+    branches: [main]
+    paths: ['scores-inbox/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: process-scores
+  cancel-in-progress: false
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tools/package-lock.json
+
+      - name: Install converter
+        working-directory: tools
+        run: npm ci --no-audit --no-fund
+
+      - name: Convert uploads
+        id: convert
+        run: node tools/process-score-inbox.mjs
+
+      # Runs even if one upload failed, so the others are still published.
+      - name: Commit and push
+        if: ${{ !cancelled() }}
+        run: |
+          git add -A data/scores.json assets/scores scores-inbox
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add sheet music: ${{ steps.convert.outputs.books || 'uploads' }}"
+          git pull --rebase
+          git push
+          # Pushes made by this workflow don't always start a Pages build on their own.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Pages build request failed (it may start by itself)."
+        env:
+          GH_TOKEN: ${{ github.token }}

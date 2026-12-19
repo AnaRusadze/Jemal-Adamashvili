@@ -153,6 +153,43 @@ line(`
               - { name: en, label: "Title (English)", widget: string, required: false }
               - { name: featured, label: "Featured on home page (1 = first; empty = not featured)", widget: number, value_type: int, min: 1, required: false }
 
+  - name: score_uploads
+    label: "ნოტების ატვირთვა · Upload sheet music"
+    label_singular: "Upload"
+    description: "Add a whole book at once: upload a PDF, or a ZIP of page images (JPG/PNG/TIFF), or several files in reading order. After you save, a GitHub Action converts the pages (a few minutes; see the repository's Actions tab), adds the book to the Sheet music list and removes this upload. Using the id of an existing book replaces its pages. Files over ~50 MB may fail to upload: split or compress them."
+    folder: scores-inbox
+    format: json
+    extension: json
+    create: true
+    identifier_field: id
+    slug: "{{id}}"
+    summary: "{{title.ka}} ({{id}}) · waiting for conversion"
+    media_folder: /scores-inbox/files
+    public_folder: /scores-inbox/files
+    fields:
+      - { name: id, label: "Short id (latin letters, digits, dashes), e.g. chants-2", widget: string, pattern: ['^[a-z0-9-]+$', 'Use a-z, 0-9 and -'] }
+      - name: cat
+        label: "Shelf"
+        widget: select
+        options:
+          - { label: "საბავშვო · Children's", value: children }
+          - { label: "საგალობლები · Chants", value: chant }
+      - name: title
+        label: "სათაური · Title"
+        widget: object
+        fields:
+          - { name: ka, label: "Georgian", widget: string }
+          - { name: en, label: "English", widget: string, required: false }
+      - name: meta
+        label: "ქვესათაური · Subtitle"
+        widget: object
+        required: false
+        fields:
+          - { name: ka, label: "Georgian", widget: string, required: false }
+          - { name: en, label: "English", widget: string, required: false }
+      - { name: source, label: "Link to the original (optional)", widget: string, required: false }
+      - { name: files, label: "Files: PDF, ZIP of page images, or images (in reading order)", widget: file, multiple: true, accept: ".pdf,.zip,.jpg,.jpeg,.png,.tif,.tiff,.webp,application/pdf,application/zip,image/*" }
+
   - name: scores
     label: "ნოტები · Sheet music"
     description: "Books appear on their shelf in this order. Page images you upload are converted to WebP. Large scans are easier to add with tools/build-scores.mjs (see README)."
