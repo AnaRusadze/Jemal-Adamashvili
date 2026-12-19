@@ -30,6 +30,7 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background-color .35s, color .35s;
   min-height: 100vh; display: flex; flex-direction: column;
+  padding-top: var(--header-h); /* room for the fixed header */
 }
 /* Page background picture (Design → Site in /admin) behind a centred content panel. */
 body::before {
@@ -69,8 +70,9 @@ button { font: inherit; color: inherit; }
 }
 
 /* ─── Header ─── */
+/* Fixed (not sticky) so it stays put while the page is pulled down to refresh on phones. */
 .site-header {
-  position: sticky; top: 0; z-index: 20;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px);
   border-bottom: 1px solid var(--line);
