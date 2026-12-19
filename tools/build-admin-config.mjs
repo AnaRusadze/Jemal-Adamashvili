@@ -93,6 +93,7 @@ const config = {
             { name: 'soft', label: 'Soft (chips, highlights)', widget: 'color' },
             { name: 'heading', label: 'Headings and name (optional; empty = accent)', widget: 'color', required: false },
             { name: 'button', label: 'Main buttons (optional; empty = accent)', widget: 'color', required: false },
+            { name: 'buttonText', label: 'Text on main buttons (optional; empty = automatic)', widget: 'color', required: false },
           ], { min: 1, summary: '{{ka}} · {{en}}' }),
         ]),
       ],

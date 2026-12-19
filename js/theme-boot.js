@@ -9,6 +9,7 @@
 // and two optional ones (the accent is used when they are missing):
 //   heading  headings and the name
 //   button   main buttons
+//   buttonText  text on main buttons (default: white or near-black, whichever reads better)
 //
 // The palettes live in data/themes.json (edit them in /admin → Palettes; the first one is the default).
 // js/boot.js loads that file and calls Theme.setThemes(). The visitor's choice is cached in
@@ -16,6 +17,8 @@
 (function () {
   // Used only until data/themes.json has loaded (and if it ever fails to load).
   const THEMES = [
+    { id: 'polaroid', ka: 'პოლაროიდი', en: 'Polaroid', bg: '#EDE4CC', surface: '#F5F1E6', accent: '#1A8A8B',
+      text: '#2E2A24', soft: '#95B1A8', heading: '#4A2230', button: '#D28C1D', buttonText: '#FFFFFF' },
     { id: 'storybook', ka: 'ზღაპარი', en: 'Storybook', bg: '#F6EEDC', surface: '#FBF7EE', accent: '#197877',
       text: '#3B3034', soft: '#7DC1BA', heading: '#4A2233', button: '#C9821B' },
   ];
@@ -57,7 +60,7 @@
     s.setProperty('--heading', heading);
     s.setProperty('--button', button);
     // White on a button when it is at least as readable as large text needs (3:1), else dark.
-    s.setProperty('--on-button', contrast(button, '#FFFFFF') >= 3 ? '#FFFFFF' : '#1A1416');
+    s.setProperty('--on-button', hex(t.buttonText) || (contrast(button, '#FFFFFF') >= 3 ? '#FFFFFF' : '#1A1416'));
     document.documentElement.dataset.scheme = luminance(t.bg) < 0.2 ? 'dark' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = t.accent;

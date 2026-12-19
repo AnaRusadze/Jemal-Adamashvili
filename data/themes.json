@@ -1,6 +1,19 @@
 {
   "themes": [
     {
+      "id": "polaroid",
+      "ka": "პოლაროიდი",
+      "en": "Polaroid",
+      "bg": "#EDE4CC",
+      "surface": "#F5F1E6",
+      "accent": "#1A8A8B",
+      "text": "#2E2A24",
+      "soft": "#95B1A8",
+      "heading": "#4A2230",
+      "button": "#D28C1D",
+      "buttonText": "#FFFFFF"
+    },
+    {
       "id": "storybook",
       "ka": "ზღაპარი",
       "en": "Storybook",
