@@ -53,7 +53,8 @@
     s.setProperty('--accent', t.accent);
     s.setProperty('--text', t.text);
     s.setProperty('--soft', t.soft);
-    s.setProperty('--on-accent', onColor(t.accent));
+    // White on the accent (active tab, chips) whenever it is readable enough (3:1), else near-black.
+    s.setProperty('--on-accent', contrast(t.accent, '#FFFFFF') >= 3 ? '#FFFFFF' : '#1A1416');
     s.setProperty('--on-soft', onColor(t.soft));
     const heading = hex(t.heading) || t.accent;
     const button = hex(t.button) || t.accent;

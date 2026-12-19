@@ -26,7 +26,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font: 400 17px/1.7 var(--sans);
+  font: 500 17px/1.7 var(--sans);
   -webkit-font-smoothing: antialiased;
   transition: background-color .35s, color .35s;
   min-height: 100vh; display: flex; flex-direction: column;
@@ -46,7 +46,7 @@ main {
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); }
-h1, h2, h3 { font-family: var(--serif); color: var(--heading); line-height: 1.25; margin: 0 0 .5em; font-weight: 600; }
+h1, h2, h3 { font-family: var(--serif); color: var(--heading); line-height: 1.25; margin: 0 0 .5em; font-weight: 700; }
 h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); letter-spacing: -.01em; }
 h2 { font-size: 1.45rem; }
 h3 { font-size: 1.2rem; }
@@ -79,14 +79,14 @@ button { font: inherit; color: inherit; }
 }
 .header-inner { display: flex; align-items: center; gap: 24px; height: var(--header-h); }
 .brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1.15; margin-right: auto; }
-.brand-name { font: 600 1.15rem var(--serif); color: var(--heading); }
+.brand-name { font: 700 1.15rem var(--serif); color: var(--heading); }
 .nav { display: flex; gap: 4px; }
 .nav a {
   position: relative; padding: 8px 14px; border-radius: 999px; text-decoration: none;
-  color: var(--text); font-size: .95rem; white-space: nowrap; transition: background-color .2s, color .2s;
+  color: var(--text); font-size: .95rem; font-weight: 600; white-space: nowrap; transition: background-color .2s, color .2s;
 }
 .nav a:hover { background: color-mix(in srgb, var(--soft) 45%, transparent); }
-.nav a[aria-current='page'] { background: var(--accent); color: var(--on-accent); }
+.nav a[aria-current='page'] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .header-tools { display: flex; align-items: center; gap: 8px; }
 .icon-btn {
   display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0;
@@ -121,7 +121,7 @@ button { font: inherit; color: inherit; }
 /* ─── Buttons, chips, cards ─── */
 .btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px;
-  font-weight: 600; font-size: .95rem; text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
+  font-weight: 700; font-size: .95rem; text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
   transition: transform .15s, background-color .2s, color .2s, border-color .2s;
 }
 .btn:active { transform: translateY(1px); }
@@ -220,7 +220,7 @@ button { font: inherit; color: inherit; }
   position: sticky; top: var(--header-h); z-index: 10;
   margin-inline: -12px; padding: 12px; background: var(--bg);
 }
-.chip[aria-current='true'] { background: var(--soft); color: var(--on-soft); border-color: transparent; font-weight: 600; }
+.chip[aria-current='true'] { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 700; }
 .video-section h2 { margin-bottom: 20px; }
 .video-section .video-grid { padding-bottom: 56px; }
 .video-card { display: flex; flex-direction: column; gap: 10px; }
