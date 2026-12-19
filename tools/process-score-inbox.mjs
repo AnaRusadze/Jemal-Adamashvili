@@ -13,7 +13,7 @@
 // Needs `npm ci` in tools/ and the `unzip` command.
 
 import { readFile, readdir, rm, mkdtemp, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
@@ -22,7 +22,8 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const inbox = path.join(root, 'scores-inbox');
-const CATS = ['children', 'chant'];
+// Shelf ids, as set in /admin → Sheet music → Page texts & shelves.
+const CATS = JSON.parse(readFileSync(path.join(root, 'data', 'content', 'scores.json'), 'utf8')).shelves.map((s) => s.id);
 const PAGE = /\.(pdf|tiff?|jpe?g|png|webp)$/i;
 const natural = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 

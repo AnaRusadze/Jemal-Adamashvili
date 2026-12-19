@@ -3,7 +3,6 @@
   const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
   const YT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>';
 
-  const grids = { children: document.getElementById('grid-children'), estrada: document.getElementById('grid-estrada') };
   const featured = document.getElementById('featured-grid');
   const dialog = document.getElementById('player');
   const slot = document.getElementById('player-slot');
@@ -37,7 +36,9 @@
 
   function render() {
     const items = VIDEOS.items;
-    for (const [cat, grid] of Object.entries(grids)) grid.replaceChildren(...items.filter((v) => v.cat === cat).map(card));
+    // One grid per Music category (built by js/pages.js); other categories only appear as featured.
+    document.querySelectorAll('[data-video-cat]').forEach((grid) =>
+      grid.replaceChildren(...items.filter((v) => v.cat === grid.dataset.videoCat).map(card)));
     featured.replaceChildren(...items.filter((v) => v.featured).sort((a, b) => a.featured - b.featured).map(card));
   }
 

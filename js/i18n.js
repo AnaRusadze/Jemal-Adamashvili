@@ -13,7 +13,7 @@
 
   function t(key) {
     const dict = window.I18N[lang] || {};
-    return key in dict ? dict[key] : window.I18N.ka[key] ?? key;
+    return key in dict ? dict[key] : window.I18N.ka[key] ?? ''; // empty text stays empty
   }
 
   function apply(root = document) {
@@ -22,7 +22,7 @@
     root.querySelectorAll('[data-i18n-title]').forEach((el) => el.setAttribute('title', t(el.dataset.i18nTitle)));
     root.querySelectorAll('[data-i18n-alt]').forEach((el) => el.setAttribute('alt', t(el.dataset.i18nAlt)));
     document.documentElement.lang = lang;
-    document.title = t('meta.title');
+    document.title = t('tabTitle');
   }
 
   function set(next) {

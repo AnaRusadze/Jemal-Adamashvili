@@ -25,26 +25,20 @@
         <span class="brand-name" data-i18n="name">ჯემალ ადამაშვილი</span>
       </a>
 
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav" data-i18n-aria="ui.menu">
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav" data-i18n-aria="menuLabel">
         <span></span><span></span><span></span>
       </button>
 
-      <nav id="nav" class="nav" aria-label="Main">
-        <a href="#home" data-route="home" data-i18n="nav.home">მთავარი</a>
-        <a href="#about" data-route="about" data-i18n="nav.about">შესახებ</a>
-        <a href="#music" data-route="music" data-i18n="nav.music">მუსიკა</a>
-        <a href="#scores" data-route="scores" data-i18n="nav.scores">ნოტები</a>
-        <a href="#works" data-route="works" data-i18n="nav.works">შემოქმედება</a>
-      </nav>
+      <nav id="nav" class="nav" aria-label="Main"></nav>
 
       <div class="header-tools">
         <div class="theme-picker">
-          <button class="icon-btn theme-btn" aria-haspopup="true" aria-expanded="false" data-i18n-aria="ui.theme" data-i18n-title="ui.theme">
+          <button class="icon-btn theme-btn" aria-haspopup="true" aria-expanded="false" data-i18n-aria="themeLabel" data-i18n-title="themeLabel">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="11" r="1.4"/><circle cx="10.5" cy="7" r="1.4"/><circle cx="15" cy="7.5" r="1.4"/></svg>
           </button>
           <div class="theme-menu" role="menu" hidden></div>
         </div>
-        <button class="lang-btn" data-i18n="ui.langSwitch">English</button>
+        <button class="lang-btn" data-i18n="langSwitch">English</button>
       </div>
     </div>
   </header>
@@ -99,29 +93,14 @@
         <div class="staff-rule" aria-hidden="true"></div>
       </div>
       <div class="wrap about-grid">
-        <article class="prose">
-          <p class="dropcap" data-i18n="about.p1"></p>
-          <p data-i18n="about.p2"></p>
-          <p data-i18n="about.p3"></p>
-          <p data-i18n="about.students"></p>
-          <p data-i18n="about.p4"></p>
+        <article class="prose" id="about-text">
         </article>
         <aside class="facts card">
           <img class="facts-photo" src="assets/portrait.jpg" alt="" width="482" height="720" loading="lazy">
-          <h2 data-i18n="about.facts">ფაქტები</h2>
-          <dl>
-            <dt data-i18n="about.born"></dt><dd data-i18n="about.bornVal"></dd>
-            <dt data-i18n="about.died"></dt><dd data-i18n="about.diedVal"></dd>
-            <dt data-i18n="about.edu"></dt><dd data-i18n="about.eduVal"></dd>
-            <dt data-i18n="about.occ"></dt><dd data-i18n="about.occVal"></dd>
-            <dt data-i18n="about.genres"></dt><dd data-i18n="about.genresVal"></dd>
-          </dl>
-          <h2 data-i18n="about.honours">ჯილდოები</h2>
-          <ul class="honours">
-            <li data-i18n="about.h1"></li>
-            <li data-i18n="about.h2"></li>
-            <li data-i18n="about.h3"></li>
-          </ul>
+          <h2 data-i18n="about.factsTitle">ფაქტები</h2>
+          <dl id="about-facts"></dl>
+          <h2 id="about-honours-title" data-i18n="about.honoursTitle">ჯილდოები</h2>
+          <ul class="honours" id="about-honours"></ul>
         </aside>
       </div>
     </section>
@@ -135,23 +114,13 @@
       </div>
       <div class="wrap">
         <div class="toolbar music-toolbar">
-          <nav class="chips" id="music-chips" data-i18n-aria="music.sections">
-            <button type="button" class="chip" data-target="sec-children" data-i18n="music.children">საბავშვო</button>
-            <button type="button" class="chip" data-target="sec-estrada" data-i18n="music.estrada">ესტრადა</button>
-          </nav>
+          <nav class="chips" id="music-chips" data-i18n-aria="music.categoriesLabel"></nav>
           <a class="text-link yt-channel" href="https://www.youtube.com/@JemalAdamashvili" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>
             <span data-i18n="music.channel">არხის გახსნა YouTube-ზე</span>
           </a>
         </div>
-        <section class="video-section" id="sec-children">
-          <h2 data-i18n="music.children">საბავშვო</h2>
-          <div class="video-grid" id="grid-children"></div>
-        </section>
-        <section class="video-section" id="sec-estrada">
-          <h2 data-i18n="music.estrada">ესტრადა</h2>
-          <div class="video-grid" id="grid-estrada"></div>
-        </section>
+        <div id="music-sections"></div>
       </div>
     </section>
 
@@ -162,16 +131,11 @@
         <div class="staff-rule" aria-hidden="true"></div>
       </div>
       <div class="wrap">
-        <div class="shelves">
-          <section class="shelf">
-            <h2 data-i18n="scores.children">საბავშვო</h2>
-            <div class="shelf-books" data-cat="children"></div>
-          </section>
-          <section class="shelf">
-            <h2 data-i18n="scores.chant">საგალობლები</h2>
-            <div class="shelf-books" data-cat="chant"></div>
-          </section>
-        </div>
+        <div class="shelves" id="shelves"></div>
+        <section class="books-row" aria-labelledby="books-title">
+          <h2 id="books-title" data-i18n="scores.booksTitle">სრული კრებულები</h2>
+          <div class="shelf-books" id="books"></div>
+        </section>
 
         <div class="viewer" id="viewer" hidden>
           <div class="viewer-head">
@@ -205,27 +169,18 @@
         <h1 data-i18n="works.title">შემოქმედება</h1>
         <div class="staff-rule" aria-hidden="true"></div>
       </div>
-      <div class="wrap works-grid">
-        <div class="card work-card">
-          <h2 data-i18n="works.chamber"></h2>
-          <ul><li data-i18n="works.c1"></li><li data-i18n="works.c2"></li><li data-i18n="works.c3"></li><li data-i18n="works.c4"></li></ul>
-        </div>
-        <div class="card work-card">
-          <h2 data-i18n="works.songs"></h2>
-          <ul><li data-i18n="works.s1"></li><li data-i18n="works.s2"></li><li data-i18n="works.s3"></li></ul>
-        </div>
-        <div class="card work-card">
-          <h2 data-i18n="works.stage"></h2>
-          <ul><li data-i18n="works.t1"></li><li data-i18n="works.t2"></li><li data-i18n="works.t3"></li></ul>
-        </div>
-        <div class="card work-card">
-          <h2 data-i18n="works.film"></h2>
-          <ul><li data-i18n="works.f1"></li><li data-i18n="works.f2"></li><li data-i18n="works.f3"></li><li data-i18n="works.f4"></li></ul>
-        </div>
-        <div class="card work-card wide">
-          <h2 data-i18n="works.tours"></h2>
-          <p class="tours" data-i18n="works.toursVal"></p>
-        </div>
+      <div class="wrap works-grid" id="works-grid"></div>
+    </section>
+
+    <!-- ───────────── GALLERY ───────────── -->
+    <section class="page" id="page-gallery" data-page="gallery" hidden>
+      <div class="wrap page-head">
+        <h1 data-i18n="gallery.title">გალერეა</h1>
+        <div class="staff-rule" aria-hidden="true"></div>
+        <p class="lead" id="gallery-lead" data-i18n="gallery.lead"></p>
+      </div>
+      <div class="wrap">
+        <div class="gallery-grid" id="gallery-grid"></div>
       </div>
     </section>
   </main>
@@ -237,6 +192,20 @@
       <p class="player-title" id="player-title"></p>
       <a class="btn btn-primary" id="player-yt" href="#" target="_blank" rel="noopener" data-i18n="music.onYoutube">YouTube-ზე ნახვა</a>
       <button class="icon-btn" id="player-close" data-i18n-aria="music.close" data-i18n-title="music.close">✕</button>
+    </div>
+  </dialog>
+
+  <!-- Photo viewer -->
+  <dialog class="player photo-viewer" id="photo-viewer">
+    <figure class="photo-frame">
+      <img id="photo-img" alt="">
+    </figure>
+    <div class="player-bar">
+      <button class="icon-btn" id="photo-prev" data-i18n-aria="gallery.prev" data-i18n-title="gallery.prev">←</button>
+      <p class="player-title" id="photo-caption"></p>
+      <span class="photo-count" id="photo-count"></span>
+      <button class="icon-btn" id="photo-next" data-i18n-aria="gallery.next" data-i18n-title="gallery.next">→</button>
+      <button class="icon-btn" id="photo-close" data-i18n-aria="gallery.close" data-i18n-title="gallery.close">✕</button>
     </div>
   </dialog>
 

@@ -18,7 +18,7 @@
 // (or in /admin) in data/scores.json are kept unless you pass new ones.
 
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, statSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -28,7 +28,8 @@ import sharp from 'sharp';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const manifest = path.join(root, 'data', 'scores.json');
-const CATS = ['children', 'chant'];
+// Shelf ids, as set in /admin → Sheet music → Page texts & shelves.
+const CATS = JSON.parse(readFileSync(path.join(root, 'data', 'content', 'scores.json'), 'utf8')).shelves.map((s) => s.id);
 const TARGET_HEIGHT = 1600; // px; sharp enough to read notes, small enough to load fast
 const QUALITY = 72;
 
@@ -65,10 +66,11 @@ const books = await loadBooks();
 const old = books.find((b) => b.id === opt.id) || {};
 const book = {
   id: opt.id,
-  cat: opt.cat || old.cat || 'children',
+  cat: opt.cat || old.cat || CATS[0],
   title: { ka: opt.ka ?? old.title?.ka ?? opt.id, en: opt.en ?? old.title?.en ?? opt.id },
   meta: { ka: opt['meta-ka'] ?? old.meta?.ka ?? '', en: opt['meta-en'] ?? old.meta?.en ?? '' },
   source: opt.source ?? old.source ?? '',
+  songs: old.songs || [], // replacing a book's pages keeps its song list
   pages: [],
 };
 

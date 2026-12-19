@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "page": "home",
+      "title": {
+        "ka": "მთავარი",
+        "en": "Home"
+      },
+      "show": true
+    },
+    {
+      "page": "about",
+      "title": {
+        "ka": "შესახებ",
+        "en": "About"
+      },
+      "show": true
+    },
+    {
+      "page": "music",
+      "title": {
+        "ka": "მუსიკა",
+        "en": "Music"
+      },
+      "show": true
+    },
+    {
+      "page": "scores",
+      "title": {
+        "ka": "ნოტები",
+        "en": "Sheet music"
+      },
+      "show": true
+    },
+    {
+      "page": "works",
+      "title": {
+        "ka": "შემოქმედება",
+        "en": "Works"
+      },
+      "show": true
+    },
+    {
+      "page": "gallery",
+      "title": {
+        "ka": "გალერეა",
+        "en": "Gallery"
+      },
+      "show": true
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "title": {
+    "ka": "ნოტები",
+    "en": "Sheet music"
+  },
+  "booksTitle": {
+    "ka": "სრული კრებულები",
+    "en": "Complete books"
+  },
+  "fromBook": {
+    "ka": "კრებულიდან",
+    "en": "From"
+  },
+  "pagesShort": {
+    "ka": "გვ.",
+    "en": "pp."
+  },
+  "empty": {
+    "ka": "მალე დაემატება",
+    "en": "Coming soon"
+  },
+  "pages": {
+    "ka": "გვერდი",
+    "en": "pages"
+  },
+  "prev": {
+    "ka": "წინა",
+    "en": "Previous"
+  },
+  "next": {
+    "ka": "შემდეგი",
+    "en": "Next"
+  },
+  "page": {
+    "ka": "გვერდი",
+    "en": "Page"
+  },
+  "of": {
+    "ka": "/",
+    "en": "/"
+  },
+  "fullscreen": {
+    "ka": "მთელ ეკრანზე",
+    "en": "Full screen"
+  },
+  "hint": {
+    "ka": "გადაფურცლეთ კუთხეზე დაჭერით, გადათრევით ან ისრებით ← →",
+    "en": "Turn pages by clicking a corner, dragging, or with the ← → keys"
+  },
+  "source": {
+    "ka": "ორიგინალის ნახვა",
+    "en": "View the original"
+  },
+  "shelves": [
+    {
+      "id": "children",
+      "title": {
+        "ka": "საბავშვო",
+        "en": "Children’s songs"
+      }
+    },
+    {
+      "id": "chant",
+      "title": {
+        "ka": "საგალობლები",
+        "en": "Sacred chants"
+      }
+    }
+  ]
+}

@@ -1,12 +1,13 @@
-// Tab routing (#home, #about, #music, #scores, #works), mobile menu, language button.
+// Tab routing (#home, #about, ...: one per .page section), mobile menu, language button.
 (function () {
-  const ROUTES = ['home', 'about', 'music', 'scores', 'works'];
+  const ROUTES = [...document.querySelectorAll('.page')].map((p) => p.dataset.page);
   const nav = document.getElementById('nav');
   const menuBtn = document.querySelector('.menu-btn');
 
   function route() {
     const name = location.hash.slice(1);
-    const page = ROUTES.includes(name) ? name : 'home';
+    // Unknown address: the first tab in the menu (normally Home).
+    const page = ROUTES.includes(name) ? name : (Pages.menu.find((m) => m.show !== false) || { page: 'home' }).page;
     document.querySelectorAll('.page').forEach((p) => { p.hidden = p.dataset.page !== page; });
     document.querySelectorAll('[data-route]').forEach((a) => {
       if (a.dataset.route === page) a.setAttribute('aria-current', 'page');
@@ -42,7 +43,7 @@
   }));
   // The active category is the last one whose heading has passed under the sticky chips.
   function markFromScroll() {
-    if (document.getElementById('page-music').hidden) return;
+    if (!chips.length || document.getElementById('page-music').hidden) return;
     const toolbar = document.querySelector('.music-toolbar');
     const line = parseFloat(getComputedStyle(toolbar).top) + toolbar.offsetHeight + 40;
     let active = chips[0].dataset.target;
@@ -52,7 +53,7 @@
     mark(active);
   }
   window.addEventListener('scroll', markFromScroll, { passive: true });
-  mark(chips[0].dataset.target);
+  if (chips.length) mark(chips[0].dataset.target);
   window.addEventListener('hashchange', route);
   route();
 })();

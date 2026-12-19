@@ -1,0 +1,39 @@
+{
+  "portrait": "assets/portrait.jpg",
+  "lead": {
+    "ka": "ქართველი კომპოზიტორი, რომლის საბავშვო სიმღერებზეც თაობები გაიზარდა. ანსამბლ „ნატვრის თვალის“ ხელმძღვანელი, საეკლესიო გალობის მკვლევარი და მგალობელი.",
+    "en": "Georgian composer whose children’s songs accompanied generations. Leader of the ensemble “Natvris Tvali”, church chanter and choir director."
+  },
+  "ctaMusic": {
+    "ka": "მოუსმინეთ",
+    "en": "Listen"
+  },
+  "ctaScores": {
+    "ka": "ნოტების წიგნი",
+    "en": "Songbook"
+  },
+  "featured": {
+    "ka": "რჩეული ჩანაწერები",
+    "en": "Featured recordings"
+  },
+  "allVideos": {
+    "ka": "ყველა ვიდეო",
+    "en": "All videos"
+  },
+  "quoteTitle": {
+    "ka": "მემკვიდრეობა",
+    "en": "Legacy"
+  },
+  "quote": {
+    "ka": "მისი სიმღერები დღესაც ჟღერს საბავშვო ბაღებში, სკოლებსა და ოჯახებში — „ნატვრის თვალიდან“ „მზიურამდე“.",
+    "en": "His songs are still sung in kindergartens, schools and homes across Georgia — from “Natvris Tvali” to “Mziuri”."
+  },
+  "scoresTitle": {
+    "ka": "საბავშვო საესტრადო სიმღერები",
+    "en": "Children’s Pop Songs"
+  },
+  "scoresText": {
+    "ka": "ნოტების კრებული ხმისა და ფორტეპიანოსათვის, თბილისი, 1991. ფურცლეთ წიგნი პირდაპირ საიტზე.",
+    "en": "A songbook for voice and piano, Tbilisi, 1991. Leaf through the book right here."
+  }
+}

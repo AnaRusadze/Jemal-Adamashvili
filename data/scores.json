@@ -12,6 +12,56 @@
         "en": "For voice and piano · Tbilisi, 1991"
       },
       "source": "https://dspace.nplg.gov.ge/handle/1234/312595",
+      "songs": [
+        {
+          "title": {
+            "ka": "რომელია მართალი?",
+            "en": "Which One Is Right?"
+          },
+          "from": 4,
+          "to": 12
+        },
+        {
+          "title": {
+            "ka": "დედის წინ მორბენალ კვიცს",
+            "en": "The Foal Running Ahead of Its Mother"
+          },
+          "from": 13,
+          "to": 19
+        },
+        {
+          "title": {
+            "ka": "ჭრელი ბურთი",
+            "en": "Colourful Ball"
+          },
+          "from": 20,
+          "to": 25
+        },
+        {
+          "title": {
+            "ka": "გამოცანები",
+            "en": "Riddles"
+          },
+          "from": 26,
+          "to": 30
+        },
+        {
+          "title": {
+            "ka": "ლახტი",
+            "en": "Lakhti"
+          },
+          "from": 31,
+          "to": 43
+        },
+        {
+          "title": {
+            "ka": "ქალაქი და სოფელი",
+            "en": "Town and Village"
+          },
+          "from": 44,
+          "to": 49
+        }
+      ],
       "pages": [
         {
           "src": "assets/scores/children-songs-1991/page-001.webp",
@@ -277,6 +327,88 @@
         "en": "For voice and piano"
       },
       "source": "",
+      "songs": [
+        {
+          "title": {
+            "ka": "ენძელა და ია",
+            "en": "Snowdrop and Violet"
+          },
+          "from": 1,
+          "to": 2
+        },
+        {
+          "title": {
+            "ka": "თოვლი მოდის",
+            "en": "It’s Snowing"
+          },
+          "from": 3,
+          "to": 6
+        },
+        {
+          "title": {
+            "ka": "აჩუ, აჩუ ცხენო",
+            "en": "Giddy-up, Horse!"
+          },
+          "from": 7,
+          "to": 12
+        },
+        {
+          "title": {
+            "ka": "საქართველო გავახარო",
+            "en": "May I Bring Georgia Joy"
+          },
+          "from": 13,
+          "to": 15
+        },
+        {
+          "title": {
+            "ka": "მამლაყინწა",
+            "en": "The Little Rooster"
+          },
+          "from": 16,
+          "to": 18
+        },
+        {
+          "title": {
+            "ka": "კოჭლი გოჭი",
+            "en": "The Lame Piglet"
+          },
+          "from": 19,
+          "to": 20
+        },
+        {
+          "title": {
+            "ka": "მელა",
+            "en": "Fox"
+          },
+          "from": 21,
+          "to": 22
+        },
+        {
+          "title": {
+            "ka": "მსუნაგი ბაჭია",
+            "en": "The Greedy Bunny"
+          },
+          "from": 23,
+          "to": 24
+        },
+        {
+          "title": {
+            "ka": "საახალწლო",
+            "en": "New Year Song"
+          },
+          "from": 25,
+          "to": 26
+        },
+        {
+          "title": {
+            "ka": "სოკოების კრეფა",
+            "en": "Picking Mushrooms"
+          },
+          "from": 27,
+          "to": 31
+        }
+      ],
       "pages": [
         {
           "src": "assets/scores/children-songs/page-001.webp",
@@ -447,6 +579,132 @@
         "en": "For choir"
       },
       "source": "",
+      "songs": [
+        {
+          "title": {
+            "ka": "ქრისტე აღსდგა",
+            "en": "Christ Is Risen"
+          },
+          "from": 2,
+          "to": 2
+        },
+        {
+          "title": {
+            "ka": "ერის და მამულის საგალობელი",
+            "en": "Hymn for the Nation and Homeland"
+          },
+          "from": 3,
+          "to": 4
+        },
+        {
+          "title": {
+            "ka": "წმიდაო ღმერთო",
+            "en": "Holy God"
+          },
+          "from": 5,
+          "to": 6
+        },
+        {
+          "title": {
+            "ka": "ჩემო დედა ღვთისმშობელო",
+            "en": "My Mother, Theotokos"
+          },
+          "from": 7,
+          "to": 7
+        },
+        {
+          "title": {
+            "ka": "მიცვალებულთა კვერექსი",
+            "en": "Litany for the Departed"
+          },
+          "from": 8,
+          "to": 14
+        },
+        {
+          "title": {
+            "ka": "ფსალმუნი პირველი",
+            "en": "Psalm One"
+          },
+          "from": 15,
+          "to": 18
+        },
+        {
+          "title": {
+            "ka": "წმიდა ნიკოლოზის ტროპარი",
+            "en": "Troparion of St Nicholas"
+          },
+          "from": 19,
+          "to": 20
+        },
+        {
+          "title": {
+            "ka": "თხოვნითი კვერექსი",
+            "en": "Litany of Supplication"
+          },
+          "from": 21,
+          "to": 21
+        },
+        {
+          "title": {
+            "ka": "ქრისტე აღსდგა",
+            "en": "Christ Is Risen"
+          },
+          "note": {
+            "ka": "საყმაწვილო",
+            "en": "for young voices"
+          },
+          "from": 22,
+          "to": 22
+        },
+        {
+          "title": {
+            "ka": "წმიდა პანტელეიმონის ტროპარი",
+            "en": "Troparion of St Panteleimon"
+          },
+          "from": 23,
+          "to": 23
+        },
+        {
+          "title": {
+            "ka": "ქრისტე აღსდგა",
+            "en": "Christ Is Risen"
+          },
+          "note": {
+            "ka": "გუნდისათვის",
+            "en": "for choir"
+          },
+          "from": 24,
+          "to": 25
+        },
+        {
+          "title": {
+            "ka": "სასუფეველსა შენსა",
+            "en": "In Thy Kingdom"
+          },
+          "from": 26,
+          "to": 29
+        },
+        {
+          "title": {
+            "ka": "ეფრემ ასურის ლოცვა",
+            "en": "Prayer of St Ephrem the Syrian"
+          },
+          "note": {
+            "ka": "შერეული გუნდისათვის",
+            "en": "for mixed choir"
+          },
+          "from": 30,
+          "to": 42
+        },
+        {
+          "title": {
+            "ka": "სამადლობელი",
+            "en": "Hymn of Thanksgiving"
+          },
+          "from": 43,
+          "to": 44
+        }
+      ],
       "pages": [
         {
           "src": "assets/scores/chants/page-001.webp",

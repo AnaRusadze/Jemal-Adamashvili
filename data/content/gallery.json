@@ -1,0 +1,36 @@
+{
+  "title": {
+    "ka": "გალერეა",
+    "en": "Gallery"
+  },
+  "lead": {
+    "ka": "",
+    "en": ""
+  },
+  "empty": {
+    "ka": "ფოტოები მალე დაემატება",
+    "en": "Photos coming soon"
+  },
+  "prev": {
+    "ka": "წინა",
+    "en": "Previous"
+  },
+  "next": {
+    "ka": "შემდეგი",
+    "en": "Next"
+  },
+  "close": {
+    "ka": "დახურვა",
+    "en": "Close"
+  },
+  "photos": [
+    {
+      "src": "assets/portrait.jpg",
+      "caption": {
+        "ka": "ჯემალ ადამაშვილი",
+        "en": "Jemal Adamashvili"
+      },
+      "credit": "Elene Adamashvili, CC BY-SA 4.0"
+    }
+  ]
+}

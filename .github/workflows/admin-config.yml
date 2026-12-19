@@ -1,0 +1,46 @@
+# Keeps the /admin editor in step with the content: when Music categories or Sheet-music shelves
+# change (or the generator itself), rebuilds admin/config.yml so the new choices appear in the editor.
+name: Admin config
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/content/music.json'
+      - 'data/content/scores.json'
+      - 'tools/build-admin-config.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: admin-config
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Rebuild admin/config.yml
+        run: node tools/build-admin-config.mjs
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet admin/config.yml; then
+            echo "admin/config.yml is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add admin/config.yml
+          git commit -m "Update /admin choices from categories and shelves"
+          git pull --rebase
+          git push

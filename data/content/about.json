@@ -1,0 +1,119 @@
+{
+  "title": {
+    "ka": "ბიოგრაფია",
+    "en": "Biography"
+  },
+  "photo": "assets/portrait.jpg",
+  "paragraphs": [
+    {
+      "text": {
+        "ka": "ჯემალ გაბრიელის ძე ადამაშვილი დაიბადა 1941 წლის 1 იანვარს თბილისში, მრავალშვილიან ოჯახში — მამა გაბრიელ ადამაშვილი, დედა სონია კეკელია. მუსიკით ბავშვობიდანვე იყო გატაცებული.",
+        "en": "Jemal Gabrielis dze Adamashvili was born on 1 January 1941 in Tbilisi into a large family — his father was Gabriel Adamashvili, his mother Sonia Kekelia. He was drawn to music from early childhood."
+      }
+    },
+    {
+      "text": {
+        "ka": "1972 წელს დაამთავრა ვანო სარაჯიშვილის სახელობის თბილისის სახელმწიფო კონსერვატორია. 1967–2000 წლებში ხელმძღვანელობდა საბავშვო ანსამბლ „ნატვრის თვალს“, რომელთან ერთადაც გასტროლებით მოიარა საბჭოთა კავშირი, პოლონეთი, გერმანია, ფინეთი, ბულგარეთი, რუმინეთი, ინდოეთი, იუგოსლავია, იტალია და საფრანგეთი.",
+        "en": "In 1972 he graduated from the Vano Sarajishvili Tbilisi State Conservatoire. From 1967 to 2000 he led the children’s ensemble “Natvris Tvali”, touring with it across the Soviet Union, Poland, Germany, Finland, Bulgaria, Romania, India, Yugoslavia, Italy and France."
+      }
+    },
+    {
+      "text": {
+        "ka": "1978 წლიდან იყო საეკლესიო მგალობელი და რეგენტი. უძღვებოდა სატელევიზიო გადაცემას „ქართული გალობა“, ხელმძღვანელობდა ჩოხოსანთა ფოლკლორულ ანსამბლ „შავლეგოს“. იყო საქართველოს კომპოზიტორთა კავშირის წევრი, ქართული გვარების თავკაცთა დარბაზის ერთ-ერთი დამფუძნებელი და თანათავმჯდომარე, ადამაშვილების გვარის თავკაცი. ცხრა შვილის მამა.",
+        "en": "From 1978 he was a church chanter and choir director (regent). He hosted the television programme “Georgian Chant” and led the Chokhosani folk ensemble “Shavlego”. He was a member of the Union of Composers of Georgia, a co-founder and co-chair of the Hall of Heads of Georgian Families, and head of the Adamashvili family. He was the father of nine children."
+      }
+    },
+    {
+      "text": {
+        "ka": "მისი სიმღერები შეასრულეს ანსამბლებმა „ნატვრის თვალი“, „მზიური“, „ბასტი-ბუბუ“ და „მერცხალი“. მის მოსწავლეთა შორის არიან რ. რცხილაძე და ნ. თუშიშვილი.",
+        "en": "His songs were performed by the ensembles “Natvris Tvali”, “Mziuri”, “Basti-Bubu” and “Mertskhali”. His students include R. Rtskhiladze and N. Tushishvili."
+      }
+    },
+    {
+      "text": {
+        "ka": "გარდაიცვალა 2026 წლის 14 მარტს თბილისში, ხანგრძლივი ავადმყოფობის შემდეგ. წესი აუგეს სიონის საკათედრო ტაძარში; დაკრძალულია საბურთალოს სასაფლაოზე, მეუღლის გვერდით.",
+        "en": "He died on 14 March 2026 in Tbilisi after a long illness. His funeral service was held at Sioni Cathedral; he is buried at Saburtalo Cemetery beside his wife."
+      }
+    }
+  ],
+  "factsTitle": {
+    "ka": "ფაქტები",
+    "en": "Facts"
+  },
+  "facts": [
+    {
+      "label": {
+        "ka": "დაიბადა",
+        "en": "Born"
+      },
+      "value": {
+        "ka": "1 იანვარი 1941, თბილისი",
+        "en": "1 January 1941, Tbilisi"
+      }
+    },
+    {
+      "label": {
+        "ka": "გარდაიცვალა",
+        "en": "Died"
+      },
+      "value": {
+        "ka": "14 მარტი 2026, თბილისი",
+        "en": "14 March 2026, Tbilisi"
+      }
+    },
+    {
+      "label": {
+        "ka": "განათლება",
+        "en": "Education"
+      },
+      "value": {
+        "ka": "თბილისის სახელმწიფო კონსერვატორია, 1972",
+        "en": "Tbilisi State Conservatoire, 1972"
+      }
+    },
+    {
+      "label": {
+        "ka": "საქმიანობა",
+        "en": "Occupation"
+      },
+      "value": {
+        "ka": "კომპოზიტორი, დირიჟორი, პედაგოგი",
+        "en": "Composer, conductor, teacher"
+      }
+    },
+    {
+      "label": {
+        "ka": "ჟანრები",
+        "en": "Genres"
+      },
+      "value": {
+        "ka": "საბავშვო მუსიკა, საგალობლები, კინომუსიკა",
+        "en": "Children’s music, sacred chant, film music"
+      }
+    }
+  ],
+  "honoursTitle": {
+    "ka": "ჯილდოები",
+    "en": "Honours"
+  },
+  "honours": [
+    {
+      "text": {
+        "ka": "ღირსების ორდენი — 2003",
+        "en": "Order of Honour — 2003"
+      }
+    },
+    {
+      "text": {
+        "ka": "გიორგი ლეონიძის პრემია — 2009",
+        "en": "Giorgi Leonidze Prize — 2009"
+      }
+    },
+    {
+      "text": {
+        "ka": "ოქროს არწივი",
+        "en": "Golden Eagle"
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "title": {
+    "ka": "შემოქმედება",
+    "en": "Works"
+  },
+  "groups": [
+    {
+      "title": {
+        "ka": "კამერული და საკონცერტო",
+        "en": "Chamber & concert"
+      },
+      "items": [
+        {
+          "text": {
+            "ka": "ფორტეპიანოს კვინტეტი — 1966",
+            "en": "Piano Quintet — 1966"
+          }
+        },
+        {
+          "text": {
+            "ka": "ვოკალური ციკლი ვაჟა-ფშაველას ლექსებზე — 1968",
+            "en": "Vocal cycle on poems by Vazha-Pshavela — 1968"
+          }
+        },
+        {
+          "text": {
+            "ka": "კონცერტი საყვირისათვის — 1970 (პირველი შესრულება: ბათუმი, 1977)",
+            "en": "Trumpet Concerto — 1970 (premiere: Batumi, 1977)"
+          }
+        },
+        {
+          "text": {
+            "ka": "სიმებიანი კვარტეტი — 1986",
+            "en": "String Quartet — 1986"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ka": "სიმღერები",
+        "en": "Songs"
+      },
+      "items": [
+        {
+          "text": {
+            "ka": "საბავშვო სიმღერების 4 კრებული",
+            "en": "Four collections of children’s songs"
+          }
+        },
+        {
+          "text": {
+            "ka": "„გამარჯობა, მამულო“, „საოქტომბრო“ და სხვ.",
+            "en": "“Hello, Homeland”, “October Song” and others"
+          }
+        },
+        {
+          "text": {
+            "ka": "საგალობლები",
+            "en": "Sacred chants"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ka": "თეატრი",
+        "en": "Theatre"
+      },
+      "items": [
+        {
+          "text": {
+            "ka": "მუსიკა თოჯინების თეატრის 17 სპექტაკლისთვის",
+            "en": "Music for 17 puppet-theatre productions"
+          }
+        },
+        {
+          "text": {
+            "ka": "„რომელია მართალი?“ — ცხინვალი, 1970",
+            "en": "“Which One Is Right?” — Tskhinvali, 1970"
+          }
+        },
+        {
+          "text": {
+            "ka": "„ტყუპები“ — 1978",
+            "en": "“The Twins” — 1978"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ka": "კინო",
+        "en": "Film"
+      },
+      "items": [
+        {
+          "text": {
+            "ka": "„ნათელა“ — 1978 (აღდგენილი მუნჯი ფილმი)",
+            "en": "“Natela” — 1978 (restored silent film)"
+          }
+        },
+        {
+          "text": {
+            "ka": "„ნამდვილი კავკასიელი“ — 1981 (აღდგენილი მუნჯი ფილმი)",
+            "en": "“A Real Caucasian” — 1981 (restored silent film)"
+          }
+        },
+        {
+          "text": {
+            "ka": "„ელისო“ — 1984 (აღდგენილი მუნჯი ფილმი)",
+            "en": "“Eliso” — 1984 (restored silent film)"
+          }
+        },
+        {
+          "text": {
+            "ka": "„სვანეთის საგანძური“ — 1991 (დოკუმენტური)",
+            "en": "“Treasures of Svaneti” — 1991 (documentary)"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ka": "„ნატვრის თვალის“ გასტროლები",
+        "en": "“Natvris Tvali” tours"
+      },
+      "items": [],
+      "text": {
+        "ka": "საბჭოთა კავშირი · პოლონეთი · გერმანია · ფინეთი · ბულგარეთი · რუმინეთი · ინდოეთი · იუგოსლავია · იტალია · საფრანგეთი",
+        "en": "Soviet Union · Poland · Germany · Finland · Bulgaria · Romania · India · Yugoslavia · Italy · France"
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // Sheet-music shelves + flipbook built on StPageFlip (vendor/page-flip.browser.js, MIT).
-// Books come from data/scores.js, written by tools/build-scores.mjs.
+// Books come from data/scores.json (tools/build-scores.mjs, /admin); each book lists its songs.
 (function () {
   const stage = document.getElementById('flipbook-stage');
   const host = document.getElementById('flipbook');
@@ -15,8 +15,25 @@
 
   const books = (window.SCORES && SCORES.books) || [];
   const PRELOAD = 4; // pages either side of the current one that get their image loaded
+  const booksRow = document.getElementById('books');
 
-  let current = books[0] || null;
+  // Each song is a page range of its book: "from" is its first page, "to" its last (empty = up to
+  // the next song, or the end of the book). Books without songs are shown whole on their shelf.
+  function songsOf(b) {
+    const list = (b.songs || []).filter((s) => s.from >= 1 && s.from <= b.pages.length);
+    return list.map((s, i) => {
+      const next = list[i + 1] ? list[i + 1].from - 1 : b.pages.length;
+      const to = Math.min(b.pages.length, Math.max(s.from, s.to || next));
+      return { book: b, song: s, from: s.from, to };
+    });
+  }
+  const whole = (b) => ({ book: b, song: null, from: 1, to: b.pages.length });
+  const shelfItems = (cat) => books.filter((b) => b.cat === cat)
+    .flatMap((b) => (songsOf(b).length ? songsOf(b) : [whole(b)]));
+  const firstShelf = document.querySelector('.shelf-items');
+  const same = (a, b) => a && b && a.book === b.book && a.from === b.from && a.to === b.to;
+
+  let current = (firstShelf && shelfItems(firstShelf.dataset.cat)[0]) || (books[0] && whole(books[0])) || null;
   let pages = [];
   let aspect = 1 / 1.414;
   let book = null;
@@ -27,43 +44,67 @@
 
   const L = (o) => (o && (o[I18n.lang] || o.ka)) || '';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const range = (it) => (it.from === it.to ? `${it.from}` : `${it.from}–${it.to}`);
 
-  // ── shelves ──
+  function select(it) {
+    open(it);
+    viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── shelves: one card per song (or per book without a song list) ──
   function renderShelves() {
-    document.querySelectorAll('.shelf-books').forEach((shelf) => {
-      const list = books.filter((b) => b.cat === shelf.dataset.cat);
+    document.querySelectorAll('.shelf-items').forEach((shelf) => {
+      const list = shelfItems(shelf.dataset.cat);
       if (!list.length) {
         shelf.innerHTML = `<p class="shelf-empty">${esc(I18n.t('scores.empty'))}</p>`;
         return;
       }
-      shelf.replaceChildren(...list.map((b) => {
+      shelf.replaceChildren(...list.map((it) => {
         const el = document.createElement('button');
-        el.className = 'book-card';
-        if (b === current) el.setAttribute('aria-current', 'true');
+        el.className = 'song-card';
+        if (same(it, current)) el.setAttribute('aria-current', 'true');
+        const n = it.to - it.from + 1;
+        const title = it.song ? L(it.song.title) : L(it.book.title);
+        const note = it.song ? L(it.song.note) : '';
         el.innerHTML = `
-          <span class="book-cover"><img src="${esc(srcOf(b.pages[0]))}" alt="" loading="lazy"></span>
-          <span class="book-info"><strong>${esc(L(b.title))}</strong>
-          <small>${b.pages.length} ${esc(I18n.t('scores.pages'))}</small></span>`;
-        el.addEventListener('click', () => {
-          open(b);
-          viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+          <span class="song-thumb"><img src="${esc(srcOf(it.book.pages[it.from - 1]))}" alt="" loading="lazy"></span>
+          <span class="song-info"><strong>${esc(title)}</strong>
+          ${note ? `<em>${esc(note)}</em>` : ''}
+          <small>${n} ${esc(I18n.t('scores.pages'))}${it.song ? ` · ${esc(L(it.book.title))}` : ''}</small></span>`;
+        el.addEventListener('click', () => select(it));
         return el;
       }));
     });
+    // Complete books, covers and forewords included.
+    booksRow.replaceChildren(...books.map((b) => {
+      const it = whole(b);
+      const el = document.createElement('button');
+      el.className = 'book-card';
+      if (same(it, current)) el.setAttribute('aria-current', 'true');
+      el.innerHTML = `
+        <span class="book-cover"><img src="${esc(srcOf(b.pages[0]))}" alt="" loading="lazy"></span>
+        <span class="book-info"><strong>${esc(L(b.title))}</strong>
+        <small>${b.pages.length} ${esc(I18n.t('scores.pages'))}</small></span>`;
+      el.addEventListener('click', () => select(it));
+      return el;
+    }));
+    booksRow.parentElement.hidden = !books.length;
   }
 
   function renderHeader() {
     if (!current) return;
-    titleEl.textContent = L(current.title);
-    metaEl.textContent = L(current.meta);
+    const { book: b, song } = current;
+    titleEl.textContent = song ? L(song.title) : L(b.title);
+    metaEl.textContent = song
+      ? [L(song.note), `${I18n.t('scores.fromBook')} ${I18n.lang === 'ka' ? `„${L(b.title)}“` : `“${L(b.title)}”`}, ${I18n.t('scores.pagesShort')} ${range(current)}`].filter(Boolean).join(' · ')
+      : L(b.meta);
     metaEl.hidden = !metaEl.textContent;
-    sourceEl.href = current.source || '#';
-    sourceWrap.hidden = !current.source;
+    sourceEl.href = b.source || '#';
+    sourceWrap.hidden = !b.source;
   }
 
-  function open(b) {
-    current = b;
+  function open(it) {
+    current = it;
     index = 0;
     renderShelves();
     renderHeader();
@@ -78,8 +119,8 @@
     return pages.map((p, i) => {
       const el = document.createElement('div');
       el.className = 'score-page';
-      // Covers (first and last) are stiff, like a real book.
-      if (i === 0 || i === pages.length - 1) el.dataset.density = 'hard';
+      // A whole book's covers (first and last) are stiff, like a real book.
+      if (!current.song && (i === 0 || i === pages.length - 1)) el.dataset.density = 'hard';
       const img = document.createElement('img');
       img.dataset.src = srcOf(p);
       img.alt = `${I18n.t('scores.page')} ${i + 1}`;
@@ -88,10 +129,10 @@
       const shade = document.createElement('div');
       shade.className = 'page-shade';
       el.appendChild(shade);
-      if (i > 0) {
+      if (i > 0 || current.song) {
         const num = document.createElement('div');
         num.className = 'page-num';
-        num.textContent = i + 1;
+        num.textContent = current.from + i; // page number in the book
         el.appendChild(num);
       }
       return el;
@@ -115,7 +156,7 @@
   function init() {
     destroy();
     if (!current || !visible) return;
-    pages = current.pages;
+    pages = current.book.pages.slice(current.from - 1, current.to);
     // Pages uploaded through /admin may have no size: assume the scanned books' 1088×1600.
     aspect = pages[0].w && pages[0].h ? pages[0].w / pages[0].h : 1088 / 1600;
     const mount = document.createElement('div');
@@ -133,7 +174,7 @@
       maxWidth: maxW,
       minHeight: Math.round(220 / aspect),
       maxHeight: maxH,
-      showCover: true,
+      showCover: !current.song, // a song opens as a spread; a book on its cover
       usePortrait: true,
       drawShadow: true,
       maxShadowOpacity: 0.45,
@@ -156,13 +197,15 @@
     index = book.getCurrentPageIndex();
     pageInput.value = index + 1;
     const landscape = book.getOrientation() === 'landscape';
+    const cover = !current.song;
     prevBtn.disabled = index <= 0;
-    nextBtn.disabled = index >= pages.length - 1 - (landscape && index > 0 ? 1 : 0);
+    nextBtn.disabled = index >= pages.length - 1 - (landscape && (index > 0 || !cover) ? 1 : 0);
     loadAround(index);
     // Shade toward the spine: left pages get it on the right edge and vice versa.
     nodes.forEach((el, n) => {
-      el.classList.toggle('--left', landscape && n % 2 === 1);
-      el.classList.toggle('--right', landscape && n % 2 === 0 && n > 0);
+      const left = cover ? n % 2 === 1 : n % 2 === 0;
+      el.classList.toggle('--left', landscape && left);
+      el.classList.toggle('--right', landscape && !left && (n > 0 || !cover));
     });
   }
 
