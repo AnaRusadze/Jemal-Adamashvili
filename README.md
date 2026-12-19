@@ -38,6 +38,12 @@ You don't need to upload the PDFs or `tools/node_modules` to the host.
 Each video in `data/videos.js` has `cat: "children"` (საბავშვო) or `"estrada"` (ესტრადა);
 `"film"` shows only on the home page. `featured: 1, 2, 3` sets the home-page order.
 
+New uploads are added automatically: a GitHub Action (`.github/workflows/sync-youtube.yml`) checks the
+channel every day at 10:00 Tbilisi time and commits new videos to `data/videos.js`. It guesses the category from
+the title ("საბავშვო" → children, "დოკუმენტური" → film, otherwise estrada) and uses the Georgian title for English
+until you edit it. Run it by hand under Actions → "Sync YouTube videos" → Run workflow, or locally with
+`node tools/sync-youtube.mjs`. Run `git pull` before editing locally, since the bot may have committed.
+
 ## Dev palette tool
 
 On localhost (or any address with `?dev=1`) a panel appears bottom-left:
