@@ -11,12 +11,12 @@ The page loads its content from `data/*.json`, so it must be opened through a we
 
 ## Editing the site (/admin)
 
-Open **https://anarusadze.github.io/Jemal-Adamashvili/admin/** and choose **Sign In Using Access Token**.
+Open **https://anarusadze.github.io/jemaladamashvili.ge/admin/** and choose **Sign In Using Access Token**.
 You get forms for every text (Georgian and English side by side), the video list and the sheet-music books.
 Each save is a commit to `main`; the live site updates about a minute later.
 
 The token: GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token,
-Repository access *Only select repositories* → Jemal-Adamashvili, permission **Contents: Read and write**.
+Repository access *Only select repositories* → jemaladamashvili.ge, permission **Contents: Read and write**.
 Paste it into the editor once; it stays in that browser. Delete or regenerate it on GitHub to sign out everywhere.
 
 Who can edit: only GitHub accounts with write access to this repository. The admin page itself is a public

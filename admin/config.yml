@@ -4,12 +4,12 @@
 
 backend:
   name: github
-  repo: AnaRusadze/Jemal-Adamashvili
+  repo: AnaRusadze/jemaladamashvili.ge
   branch: main
   # Only sign-in with a GitHub token (no OAuth server needed). Saving needs write access to the repo.
   auth_methods: [token]
 
-site_url: https://anarusadze.github.io/Jemal-Adamashvili/
+site_url: https://anarusadze.github.io/jemaladamashvili.ge/
 
 # Files uploaded without a more specific folder.
 media_folder: assets/uploads

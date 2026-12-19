@@ -8,8 +8,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const REPO = 'AnaRusadze/Jemal-Adamashvili';
-const SITE = 'https://anarusadze.github.io/Jemal-Adamashvili/';
+const REPO = 'AnaRusadze/jemaladamashvili.ge';
+const SITE = 'https://anarusadze.github.io/jemaladamashvili.ge/';
 
 // Same order as js/boot.js. Label shown in the editor's list.
 const SECTIONS = [
