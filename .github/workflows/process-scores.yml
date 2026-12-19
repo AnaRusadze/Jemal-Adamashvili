@@ -43,7 +43,8 @@ jobs:
       - name: Commit and push
         if: ${{ !cancelled() }}
         run: |
-          git add -A data/scores.json assets/scores scores-inbox
+          git add -A data/scores.json assets/scores
+          git add -A scores-inbox 2>/dev/null || true # may not exist when the inbox is empty
           if git diff --cached --quiet; then
             echo "Nothing to commit."
             exit 0
