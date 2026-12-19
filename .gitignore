@@ -1,0 +1,10 @@
+# Dependencies of the converter tool (reinstall with `npm install` in tools/)
+node_modules/
+
+# Source PDFs/scans used to generate assets/scores — large, not needed by the site
+scores-source.pdf
+*.zip
+
+# OS / editor
+.DS_Store
+.claude/settings.local.json

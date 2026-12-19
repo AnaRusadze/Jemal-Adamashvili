@@ -1,0 +1,41 @@
+// Videos from https://www.youtube.com/@JemalAdamashvili (channel UCymmkDLfT9LD6d6h7gLNCHA).
+// To add a new upload: copy one line, paste the 11-character id from the video URL (…watch?v=ID),
+// and write the titles.
+// cat: "children" (საბავშვო) | "estrada" (ესტრადა) | "film" (not shown on the Music tab).
+// featured: 1, 2, 3 … puts it on the home page in that order.
+window.VIDEOS = {
+  channel: 'https://www.youtube.com/@JemalAdamashvili',
+  items: [
+    { id: 'zqkuogF-ZAc', cat: 'children', ka: 'საახალწლო', en: 'New Year Song', featured: 3 },
+    { id: 'iAs4OQv6RVc', cat: 'children', ka: 'საქართველოს მთა და ბარი', en: 'Georgia’s Mountains and Valleys' },
+    { id: 'LWy0wFngXGo', cat: 'children', ka: 'დედის წინ მორბენალ კვიცს', en: 'The Foal Running Ahead of Its Mother' },
+    { id: 'Z6Utm2sqcjM', cat: 'children', ka: 'წიგნი', en: 'The Book' },
+    { id: 'CNBgZ5ONG-M', cat: 'children', ka: 'სანუკვარა დედოფალა', en: 'Dear Little Ladybird' },
+    { id: 'ZrZLbV7vDXo', cat: 'children', ka: 'გამოცანები', en: 'Riddles' },
+    { id: 'Z4STJ3ese0I', cat: 'estrada', ka: 'საყვირის კონცერტი (1970)', en: 'Trumpet Concerto (1970)', featured: 2 },
+    { id: 'V-55aJGI0J0', cat: 'children', ka: 'ენძელა და ია — საოჯახო ჩანაწერი', en: 'Snowdrop and Violet — family recording' },
+    { id: 'wp6xuDrWdDk', cat: 'children', ka: 'ჩემო მერცხალო', en: 'My Swallow' },
+    { id: 'by3TPmpKPt0', cat: 'children', ka: 'მზემ თვალები გაახილა', en: 'The Sun Opened Its Eyes' },
+    { id: 'Diw6jldgiV4', cat: 'children', ka: 'თუნდაც დიმპიტაური', en: 'Even If Dimpitauri' },
+    { id: 'Z_DUhoquIoA', cat: 'children', ka: 'ანა ბაღში ტიკტიკებს', en: 'Ana Chatters in the Garden' },
+    { id: 'guZVPDNBpkY', cat: 'film', ka: '„მამაჩემი საბჭოთა კავშირში“ — დოკუმენტური ფილმი', en: '“My Father in the Soviet Union” — documentary', featured: 1 },
+    { id: 'k7uvik0ydKk', cat: 'children', ka: 'თოვლი მოდის', en: 'It’s Snowing' },
+    { id: 'mrmOZJGhDzs', cat: 'children', ka: 'გვრიტები — Kukułeczka Kuka (პოლონური საბავშვო ფოლკლორი)', en: 'Gvritebi — Kukułeczka Kuka (Polish children’s folklore)' },
+    { id: 'N2jyKQ3fbxs', cat: 'children', ka: 'ლელა', en: 'Lela' },
+    { id: 'RyW9T1luu7M', cat: 'children', ka: 'ჰეი ვადილა / იმერეთის მთები', en: 'Hey Vadila / Mountains of Imereti' },
+    { id: 'SipxEamCDsw', cat: 'children', ka: 'მელა მელია', en: 'Fox' },
+    { id: 'jQSLZpiOV7s', cat: 'children', ka: 'ჭრელი ბურთი', en: 'Colorful Ball' },
+    { id: 'xMH9QXzAu3w', cat: 'children', ka: 'სკოლისკენ ჰერი ჰერი', en: 'Off to School, Heri Heri' },
+    { id: 'HlrnfSwtlOw', cat: 'children', ka: 'გიგლა ტიტინა', en: 'Gigla Titina' },
+    { id: 'B43WZNYrbfE', cat: 'children', ka: 'ლახტი', en: 'Jump Rope' },
+    { id: '_ExJkkheKP4', cat: 'children', ka: 'პეპელა', en: 'Butterfly' },
+    { id: 'gBEOt0psoH4', cat: 'children', ka: 'სამი გოჭის მუსიკა', en: 'Music for “The Three Little Pigs”' },
+    { id: 'lOdd-IsLBOU', cat: 'estrada', ka: 'ხატია', en: 'Khatia' },
+    { id: 'PHPW6tDervc', cat: 'estrada', ka: 'ქერა', en: 'Blonde' },
+    { id: 'PjHkxtY_9Y8', cat: 'children', ka: 'ჟუჟუნა წვიმა', en: 'Drizzling Rain' },
+    { id: 'RGQjN7CtaxU', cat: 'children', ka: 'აჩუ აჩუ ცხენო!', en: 'Giddy-up, Horse!' },
+    { id: 'P2tbGUfW5Dw', cat: 'children', ka: 'ვინ მოასწრებს?', en: 'Who Will Make It First?' },
+    { id: '5NHt8ANNIss', cat: 'estrada', ka: 'რომელია მართალი?!', en: 'Which One Is Right?!' },
+    { id: 'UMj7TDzOq9E', cat: 'estrada', ka: 'დიელო', en: 'Dielo' },
+  ],
+};
