@@ -669,41 +669,6 @@
           "h": 1600
         }
       ]
-    },
-    {
-      "id": "ci-test",
-      "cat": "chant",
-      "title": {
-        "ka": "ტესტი (წაიშლება)",
-        "en": "ტესტი (წაიშლება)"
-      },
-      "meta": {
-        "ka": "",
-        "en": ""
-      },
-      "source": "",
-      "pages": [
-        {
-          "src": "assets/scores/ci-test/page-001.webp",
-          "w": 1131,
-          "h": 1600
-        },
-        {
-          "src": "assets/scores/ci-test/page-002.webp",
-          "w": 1131,
-          "h": 1600
-        },
-        {
-          "src": "assets/scores/ci-test/page-003.webp",
-          "w": 1131,
-          "h": 1600
-        },
-        {
-          "src": "assets/scores/ci-test/page-004.webp",
-          "w": 1131,
-          "h": 1600
-        }
-      ]
     }
   ]
 }

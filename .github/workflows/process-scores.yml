@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: process-scores
@@ -54,7 +53,4 @@ jobs:
           git commit -m "Add sheet music: ${{ steps.convert.outputs.books || 'uploads' }}"
           git pull --rebase
           git push
-          # Pushes made by this workflow don't always start a Pages build on their own.
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Pages build request failed (it may start by itself)."
-        env:
-          GH_TOKEN: ${{ github.token }}
+          # The push starts the GitHub Pages build by itself.
