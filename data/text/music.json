@@ -1,0 +1,28 @@
+{
+  "ka": {
+    "title": "მუსიკა",
+    "lead": "ჩანაწერები ჯემალ ადამაშვილის იუთუბ არხიდან. დააჭირეთ ვიდეოს, რომ აქვე უყუროთ.",
+    "all": "ყველა",
+    "song": "სიმღერები",
+    "instrumental": "ინსტრუმენტული და სცენური",
+    "children": "საბავშვო",
+    "estrada": "ესტრადა",
+    "onYoutube": "YouTube-ზე ნახვა",
+    "channel": "არხის გახსნა YouTube-ზე",
+    "close": "დახურვა",
+    "play": "ვიდეოს ჩართვა"
+  },
+  "en": {
+    "title": "Music",
+    "lead": "Recordings from Jemal Adamashvili’s YouTube channel. Click a video to watch it here.",
+    "all": "All",
+    "song": "Songs",
+    "instrumental": "Instrumental & stage",
+    "children": "Children’s songs",
+    "estrada": "Estrada",
+    "onYoutube": "Watch on YouTube",
+    "channel": "Open the channel on YouTube",
+    "close": "Close",
+    "play": "Play video"
+  }
+}

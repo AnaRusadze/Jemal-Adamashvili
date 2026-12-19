@@ -1,0 +1,30 @@
+{
+  "ka": {
+    "title": "ნოტები",
+    "children": "საბავშვო",
+    "chant": "საგალობლები",
+    "empty": "მალე დაემატება",
+    "pages": "გვერდი",
+    "prev": "წინა",
+    "next": "შემდეგი",
+    "page": "გვერდი",
+    "of": "/",
+    "fullscreen": "მთელ ეკრანზე",
+    "hint": "გადაფურცლეთ კუთხეზე დაჭერით, გადათრევით ან ისრებით ← →",
+    "source": "ორიგინალის ნახვა"
+  },
+  "en": {
+    "title": "Sheet music",
+    "children": "Children’s songs",
+    "chant": "Sacred chants",
+    "empty": "Coming soon",
+    "pages": "pages",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "of": "/",
+    "fullscreen": "Full screen",
+    "hint": "Turn pages by clicking a corner, dragging, or with the ← → keys",
+    "source": "View the original"
+  }
+}

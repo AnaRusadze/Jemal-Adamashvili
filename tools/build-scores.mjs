@@ -1,5 +1,5 @@
 // Adds a sheet-music book to the site: converts a PDF and/or page images (TIFF, JPG, PNG)
-// into light WebP page images and registers the book in data/scores.js.
+// into light WebP page images and registers the book in data/scores.json.
 //
 // Usage (from the tools/ folder, after `npm install`):
 //
@@ -15,7 +15,7 @@
 //   npm run scores -- ../chants.pdf --id chants-1 --cat chant --ka "საგალობლები" --en "Sacred Chants"
 //
 // Running it again with the same --id replaces that book's pages; titles you edited by hand
-// in data/scores.js are kept unless you pass new ones.
+// (or in /admin) in data/scores.json are kept unless you pass new ones.
 
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { existsSync, statSync } from 'node:fs';
@@ -27,7 +27,7 @@ import sharp from 'sharp';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
-const manifest = path.join(root, 'data', 'scores.js');
+const manifest = path.join(root, 'data', 'scores.json');
 const CATS = ['children', 'chant'];
 const TARGET_HEIGHT = 1600; // px; sharp enough to read notes, small enough to load fast
 const QUALITY = 72;
@@ -58,8 +58,7 @@ if (opt.cat && !CATS.includes(opt.cat)) {
 async function loadBooks() {
   if (!existsSync(manifest)) return [];
   const text = await readFile(manifest, 'utf8');
-  const json = text.slice(text.indexOf('=') + 1).trim().replace(/;\s*$/, '');
-  const data = JSON.parse(json);
+  const data = JSON.parse(text);
   return data && Array.isArray(data.books) ? data.books : [];
 }
 const books = await loadBooks();
@@ -133,10 +132,5 @@ for (const input of inputs) {
 const i = books.findIndex((b) => b.id === book.id);
 if (i >= 0) books[i] = book;
 else books.push(book);
-await writeFile(
-  manifest,
-  '// Sheet-music books. Written by tools/build-scores.mjs; titles, meta and source may be edited by hand.\n' +
-    '// cat: "children" (საბავშვო) | "chant" (საგალობლები). Books appear in this order.\n' +
-    'window.SCORES = ' + JSON.stringify({ books }, null, 2) + ';\n',
-);
-console.log(`\nDone: ${book.pages.length} pages, ${(totalBytes / 1e6).toFixed(1)} MB → data/scores.js`);
+await writeFile(manifest, JSON.stringify({ books }, null, 2) + '\n');
+console.log(`\nDone: ${book.pages.length} pages, ${(totalBytes / 1e6).toFixed(1)} MB → data/scores.json`);

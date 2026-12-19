@@ -1,4 +1,4 @@
-# Checks the YouTube channel every day and adds new uploads to data/videos.js.
+# Checks the YouTube channel every day and adds new uploads to data/videos.json.
 # If something was added, it commits to main, and GitHub Pages republishes the site.
 # Run it by hand any time: GitHub → Actions → "Sync YouTube videos" → Run workflow.
 name: Sync YouTube videos
@@ -31,12 +31,12 @@ jobs:
 
       - name: Commit and push if anything changed
         run: |
-          if git diff --quiet -- data/videos.js; then
+          if git diff --quiet -- data/videos.json; then
             echo "No new videos."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/videos.js
+          git add data/videos.json
           git commit -m "Add new YouTube videos"
           git push

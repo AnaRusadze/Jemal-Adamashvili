@@ -41,7 +41,7 @@
         el.className = 'book-card';
         if (b === current) el.setAttribute('aria-current', 'true');
         el.innerHTML = `
-          <span class="book-cover"><img src="${esc(b.pages[0].src)}" alt="" loading="lazy"></span>
+          <span class="book-cover"><img src="${esc(srcOf(b.pages[0]))}" alt="" loading="lazy"></span>
           <span class="book-info"><strong>${esc(L(b.title))}</strong>
           <small>${b.pages.length} ${esc(I18n.t('scores.pages'))}</small></span>`;
         el.addEventListener('click', () => {
@@ -70,6 +70,9 @@
     init();
   }
 
+  // The editor stores uploads as "/assets/..."; the site lives in a sub-folder, so make paths relative.
+  function srcOf(p) { return String(p.src || '').replace(/^\/+/, ''); }
+
   // ── flipbook ──
   function buildPages() {
     return pages.map((p, i) => {
@@ -78,7 +81,7 @@
       // Covers (first and last) are stiff, like a real book.
       if (i === 0 || i === pages.length - 1) el.dataset.density = 'hard';
       const img = document.createElement('img');
-      img.dataset.src = p.src;
+      img.dataset.src = srcOf(p);
       img.alt = `${I18n.t('scores.page')} ${i + 1}`;
       img.decoding = 'async';
       el.appendChild(img);
@@ -113,7 +116,8 @@
     destroy();
     if (!current || !visible) return;
     pages = current.pages;
-    aspect = pages[0].w / pages[0].h;
+    // Pages uploaded through /admin may have no size: assume the scanned books' 1088×1600.
+    aspect = pages[0].w && pages[0].h ? pages[0].w / pages[0].h : 1088 / 1600;
     const mount = document.createElement('div');
     host.replaceChildren(mount);
     nodes = buildPages();

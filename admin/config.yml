@@ -1,0 +1,255 @@
+# Settings for the /admin editor (Sveltia CMS). The "Texts" part is generated:
+# edit tools/build-admin-config.mjs and run `node tools/build-admin-config.mjs` instead of editing it here.
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: AnaRusadze/Jemal-Adamashvili
+  branch: main
+  # Only sign-in with a GitHub token (no OAuth server needed). Saving needs write access to the repo.
+  auth_methods: [token]
+
+site_url: https://anarusadze.github.io/Jemal-Adamashvili/
+
+# Files uploaded without a more specific folder.
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+# Uploaded photos/scans are converted to WebP and shrunk in the browser before they are saved.
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 75
+        width: 2000
+        height: 2000
+
+i18n:
+  structure: single_file
+  locales: [ka, en]
+  default_locale: ka
+
+collections:
+  - name: texts
+    label: "ტექსტები · Texts"
+    description: "All page text, Georgian and English side by side. Values may contain simple HTML such as <em> or <br>. An empty English field shows the Georgian text."
+    i18n: true
+    files:
+      - name: site
+        label: "საიტი · Site (name, role)"
+        file: data/text/site.json
+        format: json
+        i18n: true
+        fields:
+          - { name: name, label: "სახელი · Name", widget: string, i18n: true, required: false }
+          - { name: dates, label: "თარიღები · Dates", widget: string, i18n: true, required: false }
+          - { name: role, label: "პროფესია · Role", widget: string, i18n: true, required: false }
+      - name: meta
+        label: "ბრაუზერის სათაური · Browser title"
+        file: data/text/meta.json
+        format: json
+        i18n: true
+        fields:
+          - { name: title, label: "ჩანართის სათაური · Tab title", widget: string, i18n: true, required: false }
+      - name: nav
+        label: "მენიუ · Menu"
+        file: data/text/nav.json
+        format: json
+        i18n: true
+        fields:
+          - { name: home, label: "home", widget: string, i18n: true, required: false }
+          - { name: about, label: "about", widget: string, i18n: true, required: false }
+          - { name: music, label: "music", widget: string, i18n: true, required: false }
+          - { name: scores, label: "scores", widget: string, i18n: true, required: false }
+          - { name: works, label: "works", widget: string, i18n: true, required: false }
+      - name: ui
+        label: "ღილაკები · Buttons"
+        file: data/text/ui.json
+        format: json
+        i18n: true
+        fields:
+          - { name: theme, label: "theme", widget: string, i18n: true, required: false }
+          - { name: menu, label: "menu", widget: string, i18n: true, required: false }
+          - { name: langSwitch, label: "langSwitch", widget: string, i18n: true, required: false }
+      - name: home
+        label: "მთავარი · Home"
+        file: data/text/home.json
+        format: json
+        i18n: true
+        fields:
+          - { name: lead, label: "შესავალი ტექსტი · Intro text", widget: text, i18n: true, required: false }
+          - { name: ctaMusic, label: "ctaMusic", widget: string, i18n: true, required: false }
+          - { name: ctaScores, label: "ctaScores", widget: string, i18n: true, required: false }
+          - { name: featured, label: "რჩეულის სათაური · Featured heading", widget: string, i18n: true, required: false }
+          - { name: allVideos, label: "allVideos", widget: string, i18n: true, required: false }
+          - { name: quoteTitle, label: "ციტატის სათაური · Quote title", widget: string, i18n: true, required: false }
+          - { name: quote, label: "ციტატა · Quote", widget: text, i18n: true, required: false }
+          - { name: scoresTitle, label: "ნოტების ბლოკის სათაური · Scores block title", widget: string, i18n: true, required: false }
+          - { name: scoresText, label: "ნოტების ბლოკის ტექსტი · Scores block text", widget: text, i18n: true, required: false }
+      - name: about
+        label: "შესახებ · About"
+        file: data/text/about.json
+        format: json
+        i18n: true
+        fields:
+          - { name: title, label: "სათაური · Title", widget: string, i18n: true, required: false }
+          - { name: p1, label: "აბზაცი 1 · Paragraph 1", widget: text, i18n: true, required: false }
+          - { name: p2, label: "აბზაცი 2 · Paragraph 2", widget: text, i18n: true, required: false }
+          - { name: p3, label: "აბზაცი 3 · Paragraph 3", widget: text, i18n: true, required: false }
+          - { name: p4, label: "აბზაცი 4 · Paragraph 4", widget: text, i18n: true, required: false }
+          - { name: facts, label: "facts", widget: string, i18n: true, required: false }
+          - { name: born, label: "born", widget: string, i18n: true, required: false }
+          - { name: bornVal, label: "დაბადება (მნიშვნელობა) · Born (value)", widget: string, i18n: true, required: false }
+          - { name: died, label: "died", widget: string, i18n: true, required: false }
+          - { name: diedVal, label: "გარდაცვალება (მნიშვნელობა) · Died (value)", widget: string, i18n: true, required: false }
+          - { name: edu, label: "edu", widget: string, i18n: true, required: false }
+          - { name: eduVal, label: "განათლება (მნიშვნელობა) · Education (value)", widget: string, i18n: true, required: false }
+          - { name: genres, label: "genres", widget: string, i18n: true, required: false }
+          - { name: genresVal, label: "ჟანრები (მნიშვნელობა) · Genres (value)", widget: string, i18n: true, required: false }
+          - { name: occ, label: "occ", widget: string, i18n: true, required: false }
+          - { name: occVal, label: "საქმიანობა (მნიშვნელობა) · Occupation (value)", widget: string, i18n: true, required: false }
+          - { name: honours, label: "honours", widget: string, i18n: true, required: false }
+          - { name: h1, label: "ჯილდო 1 · Honour 1", widget: string, i18n: true, required: false }
+          - { name: h2, label: "ჯილდო 2 · Honour 2", widget: string, i18n: true, required: false }
+          - { name: h3, label: "ჯილდო 3 · Honour 3", widget: string, i18n: true, required: false }
+          - { name: students, label: "მოსწავლეები · Students", widget: text, i18n: true, required: false }
+      - name: music
+        label: "მუსიკა · Music"
+        file: data/text/music.json
+        format: json
+        i18n: true
+        fields:
+          - { name: title, label: "title", widget: string, i18n: true, required: false }
+          - { name: lead, label: "lead", widget: text, i18n: true, required: false }
+          - { name: all, label: "all", widget: string, i18n: true, required: false }
+          - { name: song, label: "song", widget: string, i18n: true, required: false }
+          - { name: instrumental, label: "instrumental", widget: string, i18n: true, required: false }
+          - { name: children, label: "children", widget: string, i18n: true, required: false }
+          - { name: estrada, label: "estrada", widget: string, i18n: true, required: false }
+          - { name: onYoutube, label: "onYoutube", widget: string, i18n: true, required: false }
+          - { name: channel, label: "channel", widget: string, i18n: true, required: false }
+          - { name: close, label: "close", widget: string, i18n: true, required: false }
+          - { name: play, label: "play", widget: string, i18n: true, required: false }
+      - name: scores
+        label: "ნოტები · Sheet music"
+        file: data/text/scores.json
+        format: json
+        i18n: true
+        fields:
+          - { name: title, label: "title", widget: string, i18n: true, required: false }
+          - { name: children, label: "children", widget: string, i18n: true, required: false }
+          - { name: chant, label: "chant", widget: string, i18n: true, required: false }
+          - { name: empty, label: "empty", widget: string, i18n: true, required: false }
+          - { name: pages, label: "pages", widget: string, i18n: true, required: false }
+          - { name: prev, label: "prev", widget: string, i18n: true, required: false }
+          - { name: next, label: "next", widget: string, i18n: true, required: false }
+          - { name: page, label: "page", widget: string, i18n: true, required: false }
+          - { name: of, label: "of", widget: string, i18n: true, required: false }
+          - { name: fullscreen, label: "fullscreen", widget: string, i18n: true, required: false }
+          - { name: hint, label: "hint", widget: string, i18n: true, required: false }
+          - { name: source, label: "source", widget: string, i18n: true, required: false }
+      - name: works
+        label: "შემოქმედება · Works"
+        file: data/text/works.json
+        format: json
+        i18n: true
+        fields:
+          - { name: title, label: "title", widget: string, i18n: true, required: false }
+          - { name: chamber, label: "chamber", widget: string, i18n: true, required: false }
+          - { name: c1, label: "c1", widget: string, i18n: true, required: false }
+          - { name: c2, label: "c2", widget: string, i18n: true, required: false }
+          - { name: c3, label: "c3", widget: string, i18n: true, required: false }
+          - { name: c4, label: "c4", widget: string, i18n: true, required: false }
+          - { name: songs, label: "songs", widget: string, i18n: true, required: false }
+          - { name: s1, label: "s1", widget: string, i18n: true, required: false }
+          - { name: s2, label: "s2", widget: string, i18n: true, required: false }
+          - { name: s3, label: "s3", widget: string, i18n: true, required: false }
+          - { name: stage, label: "stage", widget: string, i18n: true, required: false }
+          - { name: t1, label: "t1", widget: string, i18n: true, required: false }
+          - { name: t2, label: "t2", widget: string, i18n: true, required: false }
+          - { name: t3, label: "t3", widget: string, i18n: true, required: false }
+          - { name: film, label: "film", widget: string, i18n: true, required: false }
+          - { name: f1, label: "f1", widget: string, i18n: true, required: false }
+          - { name: f2, label: "f2", widget: string, i18n: true, required: false }
+          - { name: f3, label: "f3", widget: string, i18n: true, required: false }
+          - { name: f4, label: "f4", widget: string, i18n: true, required: false }
+          - { name: tours, label: "tours", widget: string, i18n: true, required: false }
+          - { name: toursVal, label: "გასტროლები (ტექსტი) · Tours (text)", widget: text, i18n: true, required: false }
+
+  - name: videos
+    label: "ვიდეოები · Videos"
+    description: "New uploads are added every day by the YouTube sync; fix their titles and category here. The list order is the order on the Music tab."
+    files:
+      - name: videos
+        label: "ვიდეოები · Videos"
+        file: data/videos.json
+        format: json
+        fields:
+          - { name: channel, label: "YouTube channel link", widget: string }
+          - name: items
+            label: "Videos"
+            label_singular: "Video"
+            widget: list
+            summary: "{{ka}} · {{cat}}"
+            fields:
+              - { name: id, label: "YouTube id (the 11 characters after watch?v=)", widget: string, pattern: ['^[\w-]{11}$', 'Must be 11 characters'] }
+              - name: cat
+                label: "Section"
+                widget: select
+                options:
+                  - { label: "საბავშვო · Children's", value: children }
+                  - { label: "ესტრადა · Estrada", value: estrada }
+                  - { label: "ფილმი · Film (home page only)", value: film }
+              - { name: ka, label: "სათაური · Title (Georgian)", widget: string }
+              - { name: en, label: "Title (English)", widget: string, required: false }
+              - { name: featured, label: "Featured on home page (1 = first; empty = not featured)", widget: number, value_type: int, min: 1, required: false }
+
+  - name: scores
+    label: "ნოტები · Sheet music"
+    description: "Books appear on their shelf in this order. Page images you upload are converted to WebP. Large scans are easier to add with tools/build-scores.mjs (see README)."
+    files:
+      - name: scores
+        label: "ნოტების წიგნები · Sheet-music books"
+        file: data/scores.json
+        format: json
+        media_folder: assets/scores/uploads
+        public_folder: /assets/scores/uploads
+        fields:
+          - name: books
+            label: "Books"
+            label_singular: "Book"
+            widget: list
+            summary: "{{title.ka}}"
+            fields:
+              - { name: id, label: "Short id (latin letters, digits, dashes)", widget: string, pattern: ['^[a-z0-9-]+$', 'Use a-z, 0-9 and -'] }
+              - name: cat
+                label: "Shelf"
+                widget: select
+                options:
+                  - { label: "საბავშვო · Children's", value: children }
+                  - { label: "საგალობლები · Chants", value: chant }
+              - name: title
+                label: "სათაური · Title"
+                widget: object
+                fields:
+                  - { name: ka, label: "Georgian", widget: string }
+                  - { name: en, label: "English", widget: string, required: false }
+              - name: meta
+                label: "ქვესათაური · Subtitle"
+                widget: object
+                required: false
+                fields:
+                  - { name: ka, label: "Georgian", widget: string, required: false }
+                  - { name: en, label: "English", widget: string, required: false }
+              - { name: source, label: "Link to the original (optional)", widget: string, required: false }
+              - name: pages
+                label: "Pages (in reading order; drag to reorder)"
+                label_singular: "Page"
+                widget: list
+                collapsed: true
+                summary: "{{src}}"
+                fields:
+                  - { name: src, label: "Image", widget: image }
+                  - { name: w, label: "Width px (optional)", widget: number, value_type: int, required: false }
+                  - { name: h, label: "Height px (optional)", widget: number, value_type: int, required: false }

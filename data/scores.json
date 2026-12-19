@@ -1,6 +1,4 @@
-// Sheet-music books. Written by tools/build-scores.mjs; titles, meta and source may be edited by hand.
-// cat: "children" (საბავშვო) | "chant" (საგალობლები). Books appear in this order.
-window.SCORES = {
+{
   "books": [
     {
       "id": "children-songs-1991",
@@ -673,4 +671,4 @@ window.SCORES = {
       ]
     }
   ]
-};
+}
