@@ -71,6 +71,8 @@ const config = {
           pair('tabTitle', 'ბრაუზერის ჩანართის სათაური · Browser tab title'),
           pair('langSwitch', 'ენის ღილაკი · Language button (names the other language)'),
           pair('themeLabel', 'ფერების ღილაკი · Palette button label'), pair('menuLabel', 'მენიუს ღილაკი · Menu button label'),
+          image('background', 'ფონის სურათი · Background picture (around the page; empty = plain colour)'),
+          { name: 'backgroundOpacity', label: 'ფონის სიმკვეთრე · Background strength (0 = invisible, 100 = full)', widget: 'number', value_type: 'int', min: 0, max: 100, default: 90, required: false },
         ]),
         file('menu', 'მენიუ · Menu', 'data/content/menu.json', [
           list('items', 'Tabs (drag to reorder; the first visible tab opens when an address is unknown)', 'Tab', [
@@ -89,6 +91,8 @@ const config = {
             { name: 'accent', label: 'Accent (headings, buttons, links)', widget: 'color' },
             { name: 'text', label: 'Body text', widget: 'color' },
             { name: 'soft', label: 'Soft (chips, highlights)', widget: 'color' },
+            { name: 'heading', label: 'Headings and name (optional; empty = accent)', widget: 'color', required: false },
+            { name: 'button', label: 'Main buttons (optional; empty = accent)', widget: 'color', required: false },
           ], { min: 1, summary: '{{ka}} · {{en}}' }),
         ]),
       ],

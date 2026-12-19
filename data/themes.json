@@ -1,6 +1,18 @@
 {
   "themes": [
     {
+      "id": "storybook",
+      "ka": "ზღაპარი",
+      "en": "Storybook",
+      "bg": "#F6EEDC",
+      "surface": "#FBF7EE",
+      "accent": "#197877",
+      "text": "#3B3034",
+      "soft": "#7DC1BA",
+      "heading": "#4A2233",
+      "button": "#C9821B"
+    },
+    {
       "id": "nostalgia",
       "ka": "ნოსტალგია",
       "en": "Nostalgia",

@@ -26,6 +26,12 @@
   fill('nav', menu.filter((m) => m.show !== false).map((m) =>
     h('a', { href: `#${m.page}`, 'data-route': m.page, i18n: `nav.${m.page}` })));
 
+  // ── Page background picture and how strongly it shows (0–100) ──
+  const root = document.documentElement.style;
+  if (C.site.background) root.setProperty('--page-image', `url("${new URL(src(C.site.background), document.baseURI).href}")`); // absolute: a url() in a variable is read relative to the stylesheet
+  else if (C.site.background === '') root.setProperty('--page-image', 'none');
+  if (Number.isFinite(C.site.backgroundOpacity)) root.setProperty('--page-image-opacity', Math.min(100, Math.max(0, C.site.backgroundOpacity)) / 100);
+
   // ── Home ──
   if (C.home.portrait) document.querySelector('.portrait img').src = src(C.home.portrait);
 

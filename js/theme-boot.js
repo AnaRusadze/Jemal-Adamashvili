@@ -6,6 +6,9 @@
 //   accent  headings, buttons, links
 //   text    body text
 //   soft    highlights: chips, staff lines, hover fills
+// and two optional ones (the accent is used when they are missing):
+//   heading  headings and the name
+//   button   main buttons
 //
 // The palettes live in data/themes.json (edit them in /admin → Palettes; the first one is the default).
 // js/boot.js loads that file and calls Theme.setThemes(). The visitor's choice is cached in
@@ -13,10 +16,11 @@
 (function () {
   // Used only until data/themes.json has loaded (and if it ever fails to load).
   const THEMES = [
-    { id: 'nostalgia', ka: 'ნოსტალგია', en: 'Nostalgia',
-      bg: '#FFFACC', surface: '#FFEFBD', accent: '#53131E', text: '#5A464C', soft: '#B5D6B2' },
+    { id: 'storybook', ka: 'ზღაპარი', en: 'Storybook', bg: '#F6EEDC', surface: '#FBF7EE', accent: '#197877',
+      text: '#3B3034', soft: '#7DC1BA', heading: '#4A2233', button: '#C9821B' },
   ];
   const ROLES = ['bg', 'surface', 'accent', 'text', 'soft'];
+  const hex = (v) => (/^#[0-9a-f]{6}$/i.test(v || '') ? v : '');
   const valid = (t) => t && ROLES.every((k) => /^#[0-9a-f]{6}$/i.test(t[k] || ''));
 
   function hexToRgb(hex) {
@@ -48,6 +52,12 @@
     s.setProperty('--soft', t.soft);
     s.setProperty('--on-accent', onColor(t.accent));
     s.setProperty('--on-soft', onColor(t.soft));
+    const heading = hex(t.heading) || t.accent;
+    const button = hex(t.button) || t.accent;
+    s.setProperty('--heading', heading);
+    s.setProperty('--button', button);
+    // White on a button when it is at least as readable as large text needs (3:1), else dark.
+    s.setProperty('--on-button', contrast(button, '#FFFFFF') >= 3 ? '#FFFFFF' : '#1A1416');
     document.documentElement.dataset.scheme = luminance(t.bg) < 0.2 ? 'dark' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = t.accent;

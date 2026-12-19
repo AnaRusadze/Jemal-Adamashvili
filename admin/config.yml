@@ -118,6 +118,18 @@ collections:
                 label: "English"
                 widget: "string"
                 required: false
+          - name: "background"
+            label: "ფონის სურათი · Background picture (around the page; empty = plain colour)"
+            widget: "image"
+            required: false
+          - name: "backgroundOpacity"
+            label: "ფონის სიმკვეთრე · Background strength (0 = invisible, 100 = full)"
+            widget: "number"
+            value_type: "int"
+            min: 0
+            max: 100
+            default: 90
+            required: false
       - name: "menu"
         label: "მენიუ · Menu"
         file: "data/content/menu.json"
@@ -199,6 +211,14 @@ collections:
               - name: "soft"
                 label: "Soft (chips, highlights)"
                 widget: "color"
+              - name: "heading"
+                label: "Headings and name (optional; empty = accent)"
+                widget: "color"
+                required: false
+              - name: "button"
+                label: "Main buttons (optional; empty = accent)"
+                widget: "color"
+                required: false
             min: 1
             summary: "{{ka}} · {{en}}"
   - name: "home"
