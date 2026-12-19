@@ -8,3 +8,4 @@ scores-source.pdf
 # OS / editor
 .DS_Store
 .claude/settings.local.json
+!scores-inbox/files/*.zip
