@@ -7,20 +7,17 @@
 //   text    body text
 //   soft    highlights: chips, staff lines, hover fills
 //
-// To add a theme (for example one saved from the dev palette tool), add an entry below.
+// The palettes live in data/themes.json (edit them in /admin → Palettes; the first one is the default).
+// js/boot.js loads that file and calls Theme.setThemes(). The visitor's choice is cached in
+// localStorage, so the page paints in the right colours before the file arrives.
 (function () {
+  // Used only until data/themes.json has loaded (and if it ever fails to load).
   const THEMES = [
     { id: 'nostalgia', ka: 'ნოსტალგია', en: 'Nostalgia',
       bg: '#FFFACC', surface: '#FFEFBD', accent: '#53131E', text: '#5A464C', soft: '#B5D6B2' },
-    { id: 'pomegranate', ka: 'ბროწეული', en: 'Pomegranate',
-      bg: '#FBF4F0', surface: '#F3E1D8', accent: '#8E1B2E', text: '#4A3B3D', soft: '#C9D7C3' },
-    { id: 'vineyard', ka: 'ვენახი', en: 'Vineyard',
-      bg: '#F5F2EA', surface: '#E8E1CE', accent: '#3E5C3A', text: '#3A3A34', soft: '#E3B85C' },
-    { id: 'blacksea', ka: 'შავი ზღვა', en: 'Black Sea',
-      bg: '#F2F6F7', surface: '#DCE8EA', accent: '#1F4E5F', text: '#33414A', soft: '#F2B880' },
-    { id: 'night', ka: 'ღამის კონცერტი', en: 'Night Concert',
-      bg: '#1C1517', surface: '#2A2023', accent: '#F0BBA6', text: '#E6DDD5', soft: '#5F7F5C' },
   ];
+  const ROLES = ['bg', 'surface', 'accent', 'text', 'soft'];
+  const valid = (t) => t && ROLES.every((k) => /^#[0-9a-f]{6}$/i.test(t[k] || ''));
 
   function hexToRgb(hex) {
     const n = parseInt(hex.replace('#', ''), 16);
@@ -57,19 +54,48 @@
     document.dispatchEvent(new CustomEvent('themechange', { detail: t }));
   }
 
+  // localStorage "theme": a theme id, or a JSON palette saved from the dev tool.
+  // localStorage "themeColors": the colours of the chosen id, for painting before the JSON loads.
+  function savedChoice() {
+    try { return localStorage.getItem('theme') || ''; } catch (e) { return ''; }
+  }
   function loadSaved() {
+    const raw = savedChoice();
     try {
-      const raw = localStorage.getItem('theme');
-      if (!raw) return THEMES[0];
-      if (raw.startsWith('{')) return JSON.parse(raw); // custom palette from the dev tool
-      return THEMES.find((t) => t.id === raw) || THEMES[0];
-    } catch (e) {
-      return THEMES[0];
-    }
+      if (raw.startsWith('{')) { const t = JSON.parse(raw); if (valid(t)) return t; }
+      if (raw) {
+        const cached = JSON.parse(localStorage.getItem('themeColors') || 'null');
+        if (cached && cached.id === raw && valid(cached)) return cached;
+      }
+    } catch (e) {}
+    return THEMES.find((t) => t.id === raw) || THEMES[0];
+  }
+
+  // Apply a theme from the list and remember it.
+  function choose(t) {
+    applyTheme(t);
+    try {
+      localStorage.setItem('theme', t.id);
+      localStorage.setItem('themeColors', JSON.stringify(t));
+    } catch (e) {}
+    window.Theme.current = t;
+  }
+
+  // Replace the palette list (keeps the same array, so other scripts see the change).
+  function setThemes(list) {
+    const good = (Array.isArray(list) ? list : []).filter((t) => valid(t) && t.id);
+    if (!good.length) return;
+    THEMES.splice(0, THEMES.length, ...good);
+    const raw = savedChoice();
+    if (raw.startsWith('{')) return; // a dev-tool palette stays as it is
+    const t = THEMES.find((x) => x.id === raw) || THEMES[0];
+    applyTheme(t);
+    window.Theme.current = t;
+    if (raw) { try { localStorage.setItem('themeColors', JSON.stringify(t)); } catch (e) {} }
   }
 
   const current = loadSaved();
   applyTheme(current);
 
-  window.Theme = { THEMES, applyTheme, contrast, onColor, luminance, current };
+  window.Theme = { THEMES, applyTheme, choose, setThemes, contrast, onColor, luminance, current };
 })();

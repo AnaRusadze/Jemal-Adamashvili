@@ -178,6 +178,31 @@ collections:
           - { name: tours, label: "tours", widget: string, i18n: true, required: false }
           - { name: toursVal, label: "გასტროლები (ტექსტი) · Tours (text)", widget: text, i18n: true, required: false }
 
+  - name: themes
+    label: "ფერები · Palettes"
+    description: "Colour palettes in the header's palette menu. The first one is the default for new visitors. Keep text and accent clearly darker (or lighter) than the background so the page stays readable; the dev palette tool on localhost only suggests readable ones."
+    files:
+      - name: themes
+        label: "ფერთა პალიტრები · Colour palettes"
+        file: data/themes.json
+        format: json
+        fields:
+          - name: themes
+            label: "Palettes (drag to reorder; first = default)"
+            label_singular: "Palette"
+            widget: list
+            min: 1
+            summary: "{{ka}} · {{en}}"
+            fields:
+              - { name: id, label: "Short id (latin letters, digits, dashes; don't change it later)", widget: string, pattern: ['^[a-z0-9-]+$', 'Use a-z, 0-9 and -'] }
+              - { name: ka, label: "სახელი · Name (Georgian)", widget: string }
+              - { name: en, label: "Name (English)", widget: string }
+              - { name: bg, label: "Background", widget: color }
+              - { name: surface, label: "Surface (cards, header)", widget: color }
+              - { name: accent, label: "Accent (headings, buttons, links)", widget: color }
+              - { name: text, label: "Body text", widget: color }
+              - { name: soft, label: "Soft (chips, highlights)", widget: color }
+
   - name: videos
     label: "ვიდეოები · Videos"
     description: "New uploads are added every day by the YouTube sync; fix their titles and category here. The list order is the order on the Music tab."

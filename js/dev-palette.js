@@ -114,7 +114,7 @@
       <button data-a="save">Save as theme</button>
       <button data-a="reset">Reset</button>
     </div>
-    <div class="note">Click a swatch to lock it 🔒. “Save” keeps it in this browser and copies a snippet for js/theme-boot.js.</div>`;
+    <div class="note">Click a swatch to lock it 🔒. “Save” keeps it in this browser and copies its colours; add it in /admin → Palettes.</div>`;
   document.body.appendChild(panel);
   const sw = panel.querySelector('.sw');
 
@@ -137,7 +137,7 @@
 
   function snippet() {
     const id = 'custom' + Date.now().toString(36).slice(-4);
-    return `{ id: '${id}', ka: 'ახალი', en: 'New',\n  bg: '${palette.bg}', surface: '${palette.surface}', accent: '${palette.accent}', text: '${palette.text}', soft: '${palette.soft}' },`;
+    return JSON.stringify({ id, ka: 'ახალი', en: 'New', bg: palette.bg, surface: palette.surface, accent: palette.accent, text: palette.text, soft: palette.soft }, null, 2);
   }
   function copy(text, btn) {
     navigator.clipboard?.writeText(text).then(() => {
@@ -154,11 +154,11 @@
       case 'copy': copy(ROLES.map((r) => palette[r.key]).join(' '), b); break;
       case 'save':
         try { localStorage.setItem('theme', JSON.stringify(palette)); } catch (err) {}
-        console.log('Add to THEMES in js/theme-boot.js:\n' + snippet());
+        console.log('Add in /admin → Palettes (these colours), or to data/themes.json:\n' + snippet());
         copy(snippet(), b);
         break;
       case 'reset':
-        try { localStorage.removeItem('theme'); } catch (err) {}
+        try { localStorage.removeItem('theme'); localStorage.removeItem('themeColors'); } catch (err) {}
         locked.clear();
         apply({ ...Theme.THEMES[0] });
         break;

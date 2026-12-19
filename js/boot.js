@@ -29,6 +29,9 @@
     });
 
   async function start() {
+    // Palettes: applied as soon as they arrive; a failure keeps the built-in default.
+    getJSON('data/themes.json').then((d) => window.Theme && Theme.setThemes(d.themes)).catch(console.error);
+
     const [texts, videos, scores] = await Promise.all([
       Promise.all(TEXT_SECTIONS.map((s) => getJSON(`data/text/${s}.json`))),
       getJSON('data/videos.json'),
