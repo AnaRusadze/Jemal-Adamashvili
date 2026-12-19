@@ -1,8 +1,0 @@
-{
-  "id": "ci-test",
-  "cat": "chant",
-  "title": { "ka": "ტესტი (წაიშლება)", "en": "" },
-  "meta": { "ka": "", "en": "" },
-  "source": "",
-  "files": ["/scores-inbox/files/ci-test-front.pdf", "/scores-inbox/files/ci-test-pages.zip"]
-}
