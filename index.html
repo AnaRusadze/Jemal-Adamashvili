@@ -134,17 +134,21 @@
         <p class="lead" data-i18n="music.lead"></p>
       </div>
       <div class="wrap">
-        <div class="toolbar">
+        <div class="toolbar music-toolbar">
+          <nav class="chips" id="music-chips" data-i18n-aria="music.sections">
+            <button type="button" class="chip" data-target="sec-children" data-i18n="music.children">საბავშვო</button>
+            <button type="button" class="chip" data-target="sec-estrada" data-i18n="music.estrada">ესტრადა</button>
+          </nav>
           <a class="text-link yt-channel" href="https://www.youtube.com/@JemalAdamashvili" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>
             <span data-i18n="music.channel">არხის გახსნა YouTube-ზე</span>
           </a>
         </div>
-        <section class="video-section">
+        <section class="video-section" id="sec-children">
           <h2 data-i18n="music.children">საბავშვო</h2>
           <div class="video-grid" id="grid-children"></div>
         </section>
-        <section class="video-section">
+        <section class="video-section" id="sec-estrada">
           <h2 data-i18n="music.estrada">ესტრადა</h2>
           <div class="video-grid" id="grid-estrada"></div>
         </section>

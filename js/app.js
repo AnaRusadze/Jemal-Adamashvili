@@ -27,6 +27,32 @@
 
   I18n.apply();
   Videos.render();
+
+  // Music page: chips jump to a category and light up while that category is on screen.
+  const chips = [...document.querySelectorAll('#music-chips .chip')];
+  const mark = (id) => chips.forEach((c) => c.setAttribute('aria-current', String(c.dataset.target === id)));
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    // Land just below the sticky chip bar, whatever its height (it wraps on phones).
+    // Use where the bar sits once stuck (its CSS top + its height), not where it is right now.
+    const toolbar = document.querySelector('.music-toolbar');
+    const bar = parseFloat(getComputedStyle(toolbar).top) + toolbar.offsetHeight;
+    const top = document.getElementById(chip.dataset.target).getBoundingClientRect().top;
+    window.scrollTo({ top: window.scrollY + top - bar - 16 });
+    mark(chip.dataset.target);
+  }));
+  // The active category is the last one whose heading has passed under the sticky chips.
+  function markFromScroll() {
+    if (document.getElementById('page-music').hidden) return;
+    const toolbar = document.querySelector('.music-toolbar');
+    const line = parseFloat(getComputedStyle(toolbar).top) + toolbar.offsetHeight + 40;
+    let active = chips[0].dataset.target;
+    for (const c of chips) if (document.getElementById(c.dataset.target).getBoundingClientRect().top <= line) active = c.dataset.target;
+    // At the very bottom the last category may never reach the line: pick it anyway.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = chips[chips.length - 1].dataset.target;
+    mark(active);
+  }
+  window.addEventListener('scroll', markFromScroll, { passive: true });
+  mark(chips[0].dataset.target);
   window.addEventListener('hashchange', route);
   route();
 })();

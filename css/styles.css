@@ -194,6 +194,12 @@ button { font: inherit; color: inherit; }
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px 24px; padding-bottom: 72px; }
 #featured-grid { padding-bottom: 0; }
 .video-section { margin-bottom: 8px; }
+/* Category chips stay under the header while scrolling the Music page. */
+.music-toolbar {
+  position: sticky; top: var(--header-h); z-index: 10;
+  margin-inline: -12px; padding: 12px; background: var(--bg);
+}
+.chip[aria-current='true'] { background: var(--soft); color: var(--on-soft); border-color: transparent; font-weight: 600; }
 .video-section h2 { margin-bottom: 20px; }
 .video-section .video-grid { padding-bottom: 56px; }
 .video-card { display: flex; flex-direction: column; gap: 10px; }

@@ -131,6 +131,7 @@ collections:
           - { name: channel, label: "channel", widget: string, i18n: true, required: false }
           - { name: close, label: "close", widget: string, i18n: true, required: false }
           - { name: play, label: "play", widget: string, i18n: true, required: false }
+          - { name: sections, label: "sections", widget: string, i18n: true, required: false }
       - name: scores
         label: "ნოტები · Sheet music"
         file: data/text/scores.json

@@ -10,7 +10,8 @@
     "onYoutube": "YouTube-ზე ნახვა",
     "channel": "არხის გახსნა YouTube-ზე",
     "close": "დახურვა",
-    "play": "ვიდეოს ჩართვა"
+    "play": "ვიდეოს ჩართვა",
+    "sections": "კატეგორიები"
   },
   "en": {
     "title": "Music",
@@ -23,6 +24,7 @@
     "onYoutube": "Watch on YouTube",
     "channel": "Open the channel on YouTube",
     "close": "Close",
-    "play": "Play video"
+    "play": "Play video",
+    "sections": "Categories"
   }
 }
