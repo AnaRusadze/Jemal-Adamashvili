@@ -69,6 +69,9 @@
     window.VIDEOS = videos;
     window.SCORES = scores;
 
+    // Ask the server whether each script changed (cheap when it didn't), so a cached old script is never
+    // run against new content after an update; then run them in order.
+    await Promise.all(SCRIPTS.map((src) => fetch(src, { cache: 'no-cache' }).catch(() => {})));
     for (const src of SCRIPTS) await loadScript(src);
   }
 

@@ -210,6 +210,9 @@
   </dialog>
 
   <!-- Loads data/*.json, then the page scripts (list and dev palette tool are in js/boot.js). -->
-  <script src="js/boot.js"></script>
+  <!-- Always the newest loader (GitHub Pages lets browsers keep scripts for 10 minutes). -->
+  <script>
+    (function () { var s = document.createElement('script'); s.src = 'js/boot.js?t=' + Date.now(); document.body.appendChild(s); })();
+  </script>
 </body>
 </html>
